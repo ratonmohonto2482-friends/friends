@@ -2,181 +2,104 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Friends - Gmail Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f0f2f5;padding-bottom:70px}
-.header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
-.header h1{margin:0;font-size:24px}
+.header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0}
 .friend{background:#fff;margin:8px 10px;padding:12px;border-radius:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
-.friend h3{margin:0}.friend p{margin:3px 0 0;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.friend h3{margin:0}.friend p{margin:3px 0 0;color:#666;font-size:13px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:10px 0}
-.bottom div{flex:1;text-align:center;font-size:12px;color:#666}.bottom div.active{color:#00a884;font-weight:800}.bottom div i{font-size:22px;display:block;font-style:normal}
+.bottom div{flex:1;text-align:center;font-size:12px;color:#666}.bottom div i{font-size:22px;display:block;font-style:normal}
 #chatPage{display:none;position:fixed;inset:0;background:#ece5dd;flex-direction:column;z-index:20}
 .chat-head{background:#00a884;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
-.chat-head button{background:none;border:0;color:#fff;font-size:22px}.chat-head h3{margin:0;flex:1}.chat-head h3 small{display:block;font-size:11px;opacity:.9;font-weight:400}
+.chat-head button{background:none;border:0;color:#fff;font-size:22px}.chat-head h3{margin:0;flex:1}.chat-head h3 small{display:block;font-size:11px;font-weight:400}
 #msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:15px}.me{align-self:flex-end;background:#d9fdd3}.other{align-self:flex-start;background:#fff}
 .inputBar{background:#fff;padding:8px;display:flex;gap:8px}.inputBar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;outline:0}
 .sendBtn{background:#00a884;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:20px}
 .page{position:fixed;inset:0;background:#00a884;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
-.page input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;outline:0}
-.page textarea{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:15px;margin-top:12px;outline:0;resize:none}
-.page button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px;cursor:pointer}
+.page input,.page textarea{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;outline:0}
+.page button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px}
 #profilePage{display:none;background:#fff;color:#333}
 #profilePage h2{color:#00a884;margin:0}
-#profilePage input,#profilePage textarea{border:1px solid #ddd;background:#f8f8f8;text-align:left}
+#profilePage input,#profilePage textarea{border:1px solid #ddd;background:#f8f8f8}
 #profilePage button{background:#00a884;color:#fff}
-.googleBtn{display:flex!important;align-items:center;justify-content:center;gap:10px}
 </style>
 </head>
 <body>
-
 <div id="login" class="page">
-<h1 style="font-size:38px;margin:0">Friends 💬</h1><p>Gmail দিয়া ঢুকো - একদম ফ্রি</p>
-<button class="googleBtn" id="gmailBtn" onclick="loginGmail()">🔴 G Gmail দিয়া ঢুকো</button>
-<p id="loginMsg" style="font-size:13px;opacity:.9"></p>
+<h1 style="font-size:38px;margin:0">Friends 💬</h1><p>Gmail দিয়া ঢুকো</p>
+<button id="gmailBtn" onclick="loginGmail()">🔴 G Gmail দিয়া ঢুকো</button>
+<p id="loginMsg" style="font-size:13px;background:rgba(0,0,0,.2);padding:8px;border-radius:8px;min-height:20px"></p>
 </div>
-
 <div id="profilePage" class="page">
-<h2>Profile তৈরি করো ✨</h2><p style="color:#666;font-size:14px;margin:5px 0 10px">একবারই করতে হইবো</p>
+<h2>Profile তৈরি করো ✨</h2>
 <input id="pName" placeholder="তোমার Name">
-<textarea id="pAbout" rows="2" placeholder="About - ex: Ami Dhaka thaki, cricket kheli"></textarea>
-<input id="pGmail" placeholder="Gmail" type="email" readonly style="opacity:.7">
+<textarea id="pAbout" rows="2" placeholder="About"></textarea>
+<input id="pGmail" placeholder="Gmail" readonly style="opacity:.7">
 <button onclick="saveProfile()">Profile Save কইরা ঢুকো ➤</button>
 </div>
-
 <div id="homePage">
 <div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
 <div id="list"></div>
-<div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div onclick="logout()"> <i>🚪</i>Logout</div></div>
+<div class="bottom"><div><i>💬</i>Chats</div><div onclick="logout()"><i>🚪</i>Logout</div></div>
 </div>
-
 <div id="chatPage">
 <div class="chat-head"><button onclick="closeChat()">⬅</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name<small>Online</small></h3></div>
 <div id="msgs"></div>
 <div class="inputBar"><input id="msgInput" placeholder="Type a message..."><button class="sendBtn" onclick="sendMsg()">➤</button></div>
 </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
-  authDomain: "friends-fba25.firebaseapp.com",
-  databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com",
-  projectId: "friends-fba25",
-  storageBucket: "friends-fba25.firebasestorage.app",
-  messagingSenderId: "242996060062",
-  appId: "1:242996060062:web:28c9eb95c21dd1acc7408f"
-};
+const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
-
 let myId = localStorage.getItem("myId") || "";
 let myName = localStorage.getItem("myName") || "";
 let myGmail = localStorage.getItem("myGmail") || "";
-let myProfile = null;
-let currentChat = "";
 let currentChatId = "";
-
-function keyFromGmail(gmail){ return gmail.toLowerCase().replace(/[^a-z0-9]/g,"_"); }
-
-if(myId && myName){
-  document.getElementById('login').style.display='none';
-  document.getElementById('meLabel').innerText = "Hi, "+myName;
-}
-
+let handled = false;
+function keyFromGmail(g){ return g.toLowerCase().replace(/[^a-z0-9]/g,"_"); }
+function showMsg(t){ document.getElementById('loginMsg').innerText = t; }
+if(myId && myName){ document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText="Hi, "+myName; }
 async function handleUser(user){
-  if(!user) return;
-  myGmail = user.email;
-  myId = keyFromGmail(myGmail);
-  localStorage.setItem("myId", myId);
-  localStorage.setItem("myGmail", myGmail);
-  document.getElementById('loginMsg').innerText = "Gmail পাইছি, চেক করতেছি...";
-  let snap = await get(ref(db, 'users/'+myId));
-  if(snap.exists()){
-    myProfile = snap.val();
-    myName = myProfile.name; localStorage.setItem("myName", myName);
-    document.getElementById('login').style.display='none';
-    document.getElementById('meLabel').innerText = "Hi, "+myName;
-  } else {
-    document.getElementById('login').style.display='none';
-    document.getElementById('profilePage').style.display='flex';
-    document.getElementById('pName').value = user.displayName || "";
-    document.getElementById('pGmail').value = myGmail;
-  }
+  if(!user || handled) return;
+  handled = true;
+  try{
+    showMsg("Gmail পাইছি: "+user.email);
+    myGmail=user.email; myId=keyFromGmail(myGmail);
+    localStorage.setItem("myId",myId); localStorage.setItem("myGmail",myGmail);
+    let snap = await get(ref(db,'users/'+myId));
+    if(snap.exists()){
+      let p=snap.val(); myName=p.name; localStorage.setItem("myName",myName);
+      document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText="Hi, "+myName;
+    } else {
+      document.getElementById('login').style.display='none';
+      document.getElementById('profilePage').style.display='flex';
+      document.getElementById('pName').value=user.displayName||"";
+      document.getElementById('pGmail').value=myGmail;
+    }
+  }catch(e){ showMsg("ERROR: "+e.message); handled=false; }
 }
-
-getRedirectResult(auth).then((result)=>{
-  if(result && result.user){ handleUser(result.user); }
-}).catch(e=>{ document.getElementById('loginMsg').innerText = "Error: "+e.message; });
-
-onAuthStateChanged(auth, (user)=>{
-  if(user && !myId){ handleUser(user); }
-});
-
-window.loginGmail = async function(){
-  document.getElementById('gmailBtn').innerText = "Gmail খুলতেছে... অপেক্ষা করো";
-  document.getElementById('loginMsg').innerText = "Gmail পেজে নিয়া যাইতেছে...";
-  await signInWithRedirect(auth, provider);
+getRedirectResult(auth).then(r=>{ if(r && r.user) handleUser(r.user); }).catch(e=>{ showMsg("Redirect Error: "+e.message); });
+onAuthStateChanged(auth, u=>{ if(u) handleUser(u); });
+window.loginGmail=async function(){ showMsg("Gmail পেজে নিয়া যাইতেছে..."); await signInWithRedirect(auth,provider); }
+window.saveProfile=async function(){
+  let name=document.getElementById('pName').value.trim(); let about=document.getElementById('pAbout').value.trim(); let gmail=document.getElementById('pGmail').value.trim();
+  if(!name) return alert("Name দাও!"); if(!about) return alert("About লিখো!");
+  try{ myName=name; localStorage.setItem("myName",name); await set(ref(db,'users/'+myId),{name:name,about:about,gmail:gmail,id:myId,created:Date.now()}); document.getElementById('profilePage').style.display='none'; document.getElementById('meLabel').innerText="Hi, "+name; alert("Welcome "+name); }catch(e){ alert("Save Error: "+e.message); }
 }
-
-window.saveProfile = async function(){
-  let name = document.getElementById('pName').value.trim();
-  let about = document.getElementById('pAbout').value.trim();
-  let gmail = document.getElementById('pGmail').value.trim();
-  if(!name) return alert("Name দাও!");
-  if(!about) return alert("About লিখো!");
-  myName = name; localStorage.setItem("myName", name);
-  myProfile = {name:name, about:about, gmail:gmail, id:myId, created:Date.now()};
-  await set(ref(db, 'users/'+myId), myProfile);
-  document.getElementById('profilePage').style.display='none';
-  document.getElementById('meLabel').innerText = "Hi, "+name;
-  alert("Profile তৈরি হইছে! Welcome "+name+" 🎉");
-}
-
-window.logout = async function(){
-  await signOut(auth); localStorage.clear(); location.reload();
-}
-
-onValue(ref(db, 'users'), (snap)=>{
-  let users = snap.val() || {}; let h="";
-  Object.keys(users).forEach(id=>{
-    if(id===myId) return;
-    let u = users[id];
-    h+=`<div class="friend" onclick="openChat('${id}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p><p style="color:#00a884;font-size:11px">${u.gmail||''}</p></div><div>🟢</div></div>`;
-  });
-  if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও Gmail দিয়া ঢুকলেই দেখা যাইবো।</div>`;
-  document.getElementById('list').innerHTML=h;
-});
-
-window.openChat = function(id, name){
-  currentChatId = id; currentChat = name;
-  document.getElementById('chatName').innerHTML = name+"<small>Online</small>";
-  document.getElementById('chatAvatar').innerText = name[0].toUpperCase();
-  document.getElementById('homePage').style.display='none';
-  document.getElementById('chatPage').style.display='flex';
-  let chatId = [myId, id].sort().join("_");
-  onValue(ref(db, 'chats/'+chatId), (snap)=>{
-    let msgs = snap.val() ? Object.values(snap.val()) : [];
-    let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}</div>` });
-    document.getElementById('msgs').innerHTML = html || `<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`;
-    document.getElementById('msgs').scrollTop = 99999;
-  });
-}
-window.closeChat = function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
-window.sendMsg = function(){
-  let inp = document.getElementById('msgInput'); let t = inp.value.trim(); if(!t) return;
-  let chatId = [myId, currentChatId].sort().join("_");
-  push(ref(db, 'chats/'+chatId), {sender: myId, text: t, time: Date.now()});
-  inp.value="";
-}
-document.getElementById('msgInput').addEventListener('keydown', e=>{ if(e.key==='Enter') window.sendMsg(); });
+window.logout=async function(){ await signOut(auth); localStorage.clear(); location.reload(); }
+onValue(ref(db,'users'), snap=>{ let users=snap.val()||{}; let h=""; Object.keys(users).forEach(id=>{ if(id===myId) return; let u=users[id]; h+=`<div class="friend" onclick="openChat('${id}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p></div></div>`; }); document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`; });
+window.openChat=function(id,name){ currentChatId=id; document.getElementById('chatName').innerHTML=name+"<small>Online</small>"; document.getElementById('chatAvatar').innerText=name[0].toUpperCase(); document.getElementById('homePage').style.display='none'; document.getElementById('chatPage').style.display='flex'; let chatId=[myId,id].sort().join("_"); onValue(ref(db,'chats/'+chatId), snap=>{ let msgs=snap.val()?Object.values(snap.val()):[]; let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}</div>` }); document.getElementById('msgs').innerHTML=html||`<div style="text-align:center;color:#888;padding:20px">Hi ${name}</div>`; document.getElementById('msgs').scrollTop=99999; }); }
+window.closeChat=function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
+window.sendMsg=function(){ let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return; let chatId=[myId,currentChatId].sort().join("_"); push(ref(db,'chats/'+chatId),{sender:myId,text:t,time:Date.now()}); inp.value=""; }
 </script>
 </body>
 </html>
