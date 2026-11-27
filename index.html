@@ -112,12 +112,10 @@ async function handleUser(user){
   }
 }
 
-// 1. Redirect theke firle ekhane dhukbe
 getRedirectResult(auth).then((result)=>{
   if(result && result.user){ handleUser(result.user); }
 }).catch(e=>{ document.getElementById('loginMsg').innerText = "Error: "+e.message; });
 
-// 2. Age login thakle auto dhukbe
 onAuthStateChanged(auth, (user)=>{
   if(user && !myId){ handleUser(user); }
 });
