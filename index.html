@@ -15,7 +15,6 @@ body{margin:0;font-family:sans-serif;background:#f0f2f5;color:#111;padding-botto
 .friend{background:#fff;margin:8px 10px;padding:12px;border-radius:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
 .avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;position:relative;flex-shrink:0}
 .avatar::after{content:"";position:absolute;right:2px;bottom:2px;width:12px;height:12px;background:#25D366;border:2px solid #fff;border-radius:50%}
-.avatar.offline::after{background:#999}
 .friend h3{margin:0;font-size:16px}
 .friend p{margin:3px 0 0;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
 .time{margin-left:auto;color:#888;font-size:11px;text-align:right}
@@ -24,7 +23,6 @@ body{margin:0;font-family:sans-serif;background:#f0f2f5;color:#111;padding-botto
 .bottom div{flex:1;text-align:center;font-size:12px;color:#666}
 .bottom div.active{color:#00a884;font-weight:800}
 .bottom div i{font-size:22px;display:block;font-style:normal}
-/* CHAT */
 #chatPage{display:none;position:fixed;inset:0;background:#ece5dd;flex-direction:column;z-index:20}
 .chat-head{background:#00a884;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
 .chat-head button{background:none;border:0;color:#fff;font-size:22px}
@@ -41,8 +39,6 @@ body{margin:0;font-family:sans-serif;background:#f0f2f5;color:#111;padding-botto
 </style>
 </head>
 <body>
-
-<!-- HOME -->
 <div id="homePage">
 <div class="header"><h1>Friends</h1><span>🔍 &nbsp; ⋮</span></div>
 <div class="search">🔍 <input placeholder="Search Friends..."></div>
@@ -54,8 +50,6 @@ body{margin:0;font-family:sans-serif;background:#f0f2f5;color:#111;padding-botto
 <div><i>👤</i>Profile</div>
 </div>
 </div>
-
-<!-- CHAT -->
 <div id="chatPage">
 <div class="chat-head">
 <button onclick="closeChat()">⬅</button>
@@ -70,7 +64,6 @@ body{margin:0;font-family:sans-serif;background:#f0f2f5;color:#111;padding-botto
 <button class="sendBtn" onclick="sendMsg()">➤</button>
 </div>
 </div>
-
 <script>
 let friends = [
 {name:"Rahim", last:"dost kalke koi jabi?", time:"10:30", unread:2, color:"#00a884"},
@@ -125,7 +118,6 @@ function sendMsg(){
   localStorage.setItem("friends_chat_"+current, JSON.stringify(msgs));
   inp.value="";
   renderMsgs();
-  // Auto reply demo
   setTimeout(()=>{
     let m2 = JSON.parse(localStorage.getItem("friends_chat_"+current) || "[]");
     m2.push({text:"Ok dost 👍", me:false});
