@@ -3,50 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Friends - Real Chat</title>
+<title>Friends - OTP Login</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f0f2f5;padding-bottom:70px}
-.header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
 .header h1{margin:0;font-size:24px}
 .friend{background:#fff;margin:8px 10px;padding:12px;border-radius:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
-.friend h3{margin:0} .friend p{margin:3px 0 0;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.time{margin-left:auto;color:#888;font-size:11px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.friend h3{margin:0}.friend p{margin:3px 0 0;color:#666;font-size:13px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:10px 0}
 .bottom div{flex:1;text-align:center;font-size:12px;color:#666}.bottom div.active{color:#00a884;font-weight:800}.bottom div i{font-size:22px;display:block;font-style:normal}
 #chatPage{display:none;position:fixed;inset:0;background:#ece5dd;flex-direction:column;z-index:20}
 .chat-head{background:#00a884;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
 .chat-head button{background:none;border:0;color:#fff;font-size:22px}.chat-head h3{margin:0;flex:1}.chat-head h3 small{display:block;font-size:11px;opacity:.9;font-weight:400}
 #msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:15px}
-.me{align-self:flex-end;background:#d9fdd3}.other{align-self:flex-start;background:#fff}
+.msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:15px}.me{align-self:flex-end;background:#d9fdd3}.other{align-self:flex-start;background:#fff}
 .inputBar{background:#fff;padding:8px;display:flex;gap:8px}.inputBar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;outline:0}
 .sendBtn{background:#00a884;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:20px}
 #login{position:fixed;inset:0;background:#00a884;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
-#login input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:15px;text-align:center}
-#login button{padding:14px 30px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px;width:100%;max-width:300px}
+#login input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;text-align:center}
+#login button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px}
+#otpBox{display:none;width:100%;max-width:300px}
 </style>
 </head>
 <body>
 <div id="login">
-<h1 style="font-size:40px;margin:0">Friends 💬</h1><p>আসল চ্যাট, বন্ধুদের সাথে</p>
-<input id="myName" placeholder="তোমার নাম লিখো... ex: Raton">
-<button onclick="join()">চ্যাটে ঢুকো ➤</button>
-<p style="font-size:12px;opacity:.8">নামটা মনে রাখবা, বন্ধুরাও একই নাম দিয়া ঢুকবো</p>
+<h1 style="font-size:38px;margin:0">Friends 💬</h1><p>মোবাইল নাম্বার দিয়া ঢুকো</p>
+<input id="phoneInput" placeholder="01XXXXXXXXX" type="tel" maxlength="11">
+<input id="nameInput" placeholder="তোমার নাম - ex: Raton">
+<button id="sendBtn" onclick="sendOTP()">OTP পাঠাও ➤</button>
+<div id="otpBox">
+<input id="otpInput" placeholder="OTP - 6 সংখ্যা" type="tel" maxlength="6">
+<button onclick="verifyOTP()">Verify কইরা ঢুকো ✅</button>
 </div>
+<div id="recaptcha"></div>
+<p style="font-size:12px;opacity:.8;margin-top:10px">OTP ফোনে আসবো, ১ মিনিট অপেক্ষা করো</p>
+</div>
+
 <div id="homePage">
 <div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
 <div id="list"></div>
 <div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div><i>👤</i>Profile</div></div>
 </div>
+
 <div id="chatPage">
 <div class="chat-head"><button onclick="closeChat()">⬅</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name<small>Online</small></h3></div>
 <div id="msgs"></div>
 <div class="inputBar"><input id="msgInput" placeholder="Type a message..."><button class="sendBtn" onclick="sendMsg()">➤</button></div>
 </div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
   authDomain: "friends-fba25.firebaseapp.com",
@@ -58,31 +68,53 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const auth = getAuth(app);
 let myName = localStorage.getItem("myName") || "";
+let myPhone = localStorage.getItem("myPhone") || "";
 let currentChat = "";
-let users = {};
-if(myName){ document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText = "Hi, "+myName; }
-window.join = function(){
-  let n = document.getElementById('myName').value.trim();
-  if(!n) return alert("নাম দাও দোস্তো!");
-  myName = n; localStorage.setItem("myName", n);
-  document.getElementById('login').style.display='none';
-  document.getElementById('meLabel').innerText = "Hi, "+n;
-  set(ref(db, 'users/'+n), {name:n, lastSeen: Date.now()});
+let confirmationResult = null;
+
+if(myName && myPhone){ document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText = "Hi, "+myName; }
+
+window.sendOTP = async function(){
+  let ph = document.getElementById('phoneInput').value.trim();
+  let nm = document.getElementById('nameInput').value.trim();
+  if(ph.length!==11) return alert("সঠিক 11 সংখ্যার নাম্বার দাও দোস্তো!");
+  if(!nm) return alert("নাম দাও!");
+  myName = nm; myPhone = ph;
+  localStorage.setItem("myName", nm); localStorage.setItem("myPhone", ph);
+  document.getElementById('sendBtn').innerText = "OTP যাইতেছে...";
+  if(!window.recaptchaVerifier){
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', {size:'invisible'});
+  }
+  let bdPhone = "+880" + ph.substring(1);
+  try{
+    confirmationResult = await signInWithPhoneNumber(auth, bdPhone, window.recaptchaVerifier);
+    document.getElementById('otpBox').style.display='block';
+    document.getElementById('sendBtn').innerText = "OTP আবার পাঠাও";
+    alert("OTP পাঠানো হইছে! ফোন চেক করো");
+  }catch(e){ alert("OTP যায় নাই: "+e.message); document.getElementById('sendBtn').innerText="OTP পাঠাও ➤"; }
+}
+window.verifyOTP = async function(){
+  let code = document.getElementById('otpInput').value.trim();
+  if(code.length!==6) return alert("6 সংখ্যার OTP দাও");
+  try{
+    await confirmationResult.confirm(code);
+    document.getElementById('login').style.display='none';
+    document.getElementById('meLabel').innerText = "Hi, "+myName;
+    set(ref(db, 'users/'+myName), {name:myName, phone:myPhone, lastSeen:Date.now()});
+    alert("Welcome "+myName+"! 🎉");
+  }catch(e){ alert("OTP ভুল হইছে!"); }
 }
 onValue(ref(db, 'users'), (snap)=>{
-  users = snap.val() || {};
-  renderList();
-});
-function renderList(){
-  let h="";
+  let users = snap.val() || {}; let h="";
   Object.keys(users).forEach(name=>{
     if(name===myName) return;
-    h+=`<div class="friend" onclick="openChat('${name}')"><div class="avatar">${name[0].toUpperCase()}</div><div><h3>${name}</h3><p>Tap to chat...</p></div><div class="time">🟢</div></div>`;
+    h+=`<div class="friend" onclick="openChat('${name}')"><div class="avatar">${name[0].toUpperCase()}</div><div><h3>${name}</h3><p>${users[name].phone||''} - Tap to chat</p></div><div>🟢</div></div>`;
   });
-  if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও নাম দিয়া ঢুকলেই এখানে দেখা যাইবো।</div>`;
+  if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও নাম্বার দিয়া ঢুকলেই দেখা যাইবো।</div>`;
   document.getElementById('list').innerHTML=h;
-}
+});
 window.openChat = function(name){
   currentChat = name;
   document.getElementById('chatName').innerHTML = name+"<small>Online</small>";
@@ -92,25 +124,19 @@ window.openChat = function(name){
   let chatId = [myName, name].sort().join("_");
   onValue(ref(db, 'chats/'+chatId), (snap)=>{
     let msgs = snap.val() ? Object.values(snap.val()) : [];
-    let html="";
-    msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myName?'me':'other'}">${m.text}</div>` });
+    let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myName?'me':'other'}">${m.text}</div>` });
     document.getElementById('msgs').innerHTML = html || `<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`;
     document.getElementById('msgs').scrollTop = 99999;
   });
 }
-window.closeChat = function(){
-  document.getElementById('chatPage').style.display='none';
-  document.getElementById('homePage').style.display='block';
-}
+window.closeChat = function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
 window.sendMsg = function(){
-  let inp = document.getElementById('msgInput');
-  let t = inp.value.trim(); if(!t) return;
+  let inp = document.getElementById('msgInput'); let t = inp.value.trim(); if(!t) return;
   let chatId = [myName, currentChat].sort().join("_");
   push(ref(db, 'chats/'+chatId), {sender: myName, text: t, time: Date.now()});
   inp.value="";
 }
 document.getElementById('msgInput').addEventListener('keydown', e=>{ if(e.key==='Enter') window.sendMsg(); });
-window.renderList = renderList;
 </script>
 </body>
 </html>
