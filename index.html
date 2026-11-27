@@ -3,130 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Friends</title>
+<title>Friends - Real Chat</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;background:#f0f2f5;color:#111;padding-bottom:70px}
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f0f2f5;padding-bottom:70px}
 .header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.header h1{margin:0;font-size:24px;letter-spacing:1px}
-.header span{font-size:22px}
-.search{margin:10px;background:#fff;padding:12px 14px;border-radius:20px;display:flex;gap:8px;color:#888}
-.search input{border:0;outline:0;flex:1;font-size:15px}
+.header h1{margin:0;font-size:24px}
 .friend{background:#fff;margin:8px 10px;padding:12px;border-radius:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;position:relative;flex-shrink:0}
-.avatar::after{content:"";position:absolute;right:2px;bottom:2px;width:12px;height:12px;background:#25D366;border:2px solid #fff;border-radius:50%}
-.friend h3{margin:0;font-size:16px}
-.friend p{margin:3px 0 0;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.time{margin-left:auto;color:#888;font-size:11px;text-align:right}
-.time b{background:#25D366;color:#fff;border-radius:50%;padding:2px 7px;font-size:11px;display:inline-block;margin-top:4px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+.friend h3{margin:0} .friend p{margin:3px 0 0;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.time{margin-left:auto;color:#888;font-size:11px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:10px 0}
-.bottom div{flex:1;text-align:center;font-size:12px;color:#666}
-.bottom div.active{color:#00a884;font-weight:800}
-.bottom div i{font-size:22px;display:block;font-style:normal}
+.bottom div{flex:1;text-align:center;font-size:12px;color:#666}.bottom div.active{color:#00a884;font-weight:800}.bottom div i{font-size:22px;display:block;font-style:normal}
 #chatPage{display:none;position:fixed;inset:0;background:#ece5dd;flex-direction:column;z-index:20}
 .chat-head{background:#00a884;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
-.chat-head button{background:none;border:0;color:#fff;font-size:22px}
-.chat-head h3{margin:0;flex:1;font-size:17px}
-.chat-head h3 small{display:block;font-size:11px;opacity:.9;font-weight:400}
-.chat-head span{font-size:22px;margin-left:10px}
+.chat-head button{background:none;border:0;color:#fff;font-size:22px}.chat-head h3{margin:0;flex:1}.chat-head h3 small{display:block;font-size:11px;opacity:.9;font-weight:400}
 #msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.4}
-.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
-.other{align-self:flex-start;background:#fff;border-top-left-radius:2px}
-.inputBar{background:#fff;padding:8px;display:flex;gap:8px;align-items:center}
-.inputBar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;outline:0;font-size:15px}
+.msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:15px}
+.me{align-self:flex-end;background:#d9fdd3}.other{align-self:flex-start;background:#fff}
+.inputBar{background:#fff;padding:8px;display:flex;gap:8px}.inputBar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;outline:0}
 .sendBtn{background:#00a884;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:20px}
+#login{position:fixed;inset:0;background:#00a884;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
+#login input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:15px;text-align:center}
+#login button{padding:14px 30px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px;width:100%;max-width:300px}
 </style>
 </head>
 <body>
-<div id="homePage">
-<div class="header"><h1>Friends</h1><span>🔍 &nbsp; ⋮</span></div>
-<div class="search">🔍 <input placeholder="Search Friends..."></div>
-<div id="list"></div>
-<div class="bottom">
-<div class="active"><i>💬</i>Chats</div>
-<div><i>👥</i>Friends</div>
-<div><i>📞</i>Calls</div>
-<div><i>👤</i>Profile</div>
+<div id="login">
+<h1 style="font-size:40px;margin:0">Friends 💬</h1><p>আসল চ্যাট, বন্ধুদের সাথে</p>
+<input id="myName" placeholder="তোমার নাম লিখো... ex: Raton">
+<button onclick="join()">চ্যাটে ঢুকো ➤</button>
+<p style="font-size:12px;opacity:.8">নামটা মনে রাখবা, বন্ধুরাও একই নাম দিয়া ঢুকবো</p>
 </div>
+<div id="homePage">
+<div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
+<div id="list"></div>
+<div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div><i>👤</i>Profile</div></div>
 </div>
 <div id="chatPage">
-<div class="chat-head">
-<button onclick="closeChat()">⬅</button>
-<div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div>
-<h3 id="chatName">Name<small>Online</small></h3>
-<span onclick="alert('Voice Call আসতেছে...')">📞</span>
-<span onclick="alert('Video Call আসতেছে...')">📹</span>
-</div>
+<div class="chat-head"><button onclick="closeChat()">⬅</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name<small>Online</small></h3></div>
 <div id="msgs"></div>
-<div class="inputBar">
-<input id="msgInput" placeholder="Type a message...">
-<button class="sendBtn" onclick="sendMsg()">➤</button>
+<div class="inputBar"><input id="msgInput" placeholder="Type a message..."><button class="sendBtn" onclick="sendMsg()">➤</button></div>
 </div>
-</div>
-<script>
-let friends = [
-{name:"Rahim", last:"dost kalke koi jabi?", time:"10:30", unread:2, color:"#00a884"},
-{name:"Karim", last:"photo ta patha", time:"09:12", unread:0, color:"#6a5acd"},
-{name:"Sakib", last:"😂😂", time:"Yesterday", unread:0, color:"#e91e63"},
-{name:"Tanvir", last:"call dis?", time:"Yesterday", unread:1, color:"#ff9800"},
-{name:"Noyon", last:"ok done", time:"Mon", unread:0, color:"#0097a7"},
-];
-let current = null;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, push, onValue, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
+  authDomain: "friends-fba25.firebaseapp.com",
+  databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com",
+  projectId: "friends-fba25",
+  storageBucket: "friends-fba25.firebasestorage.app",
+  messagingSenderId: "242996060062",
+  appId: "1:242996060062:web:28c9eb95c21dd1acc7408f"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myName = localStorage.getItem("myName") || "";
+let currentChat = "";
+let users = {};
+if(myName){ document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText = "Hi, "+myName; }
+window.join = function(){
+  let n = document.getElementById('myName').value.trim();
+  if(!n) return alert("নাম দাও দোস্তো!");
+  myName = n; localStorage.setItem("myName", n);
+  document.getElementById('login').style.display='none';
+  document.getElementById('meLabel').innerText = "Hi, "+n;
+  set(ref(db, 'users/'+n), {name:n, lastSeen: Date.now()});
+}
+onValue(ref(db, 'users'), (snap)=>{
+  users = snap.val() || {};
+  renderList();
+});
 function renderList(){
   let h="";
-  friends.forEach((f,i)=>{
-    h+=`<div class="friend" onclick="openChat(${i})">
-    <div class="avatar" style="background:${f.color}">${f.name[0]}</div>
-    <div><h3>${f.name}</h3><p>${f.last}</p></div>
-    <div class="time">${f.time}${f.unread?`<br><b>${f.unread}</b>`:""}</div>
-    </div>`;
+  Object.keys(users).forEach(name=>{
+    if(name===myName) return;
+    h+=`<div class="friend" onclick="openChat('${name}')"><div class="avatar">${name[0].toUpperCase()}</div><div><h3>${name}</h3><p>Tap to chat...</p></div><div class="time">🟢</div></div>`;
   });
+  if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও নাম দিয়া ঢুকলেই এখানে দেখা যাইবো।</div>`;
   document.getElementById('list').innerHTML=h;
 }
-function openChat(i){
-  current = friends[i].name;
-  document.getElementById('chatName').innerHTML = current + "<small>Online</small>";
-  document.getElementById('chatAvatar').innerText = current[0];
+window.openChat = function(name){
+  currentChat = name;
+  document.getElementById('chatName').innerHTML = name+"<small>Online</small>";
+  document.getElementById('chatAvatar').innerText = name[0].toUpperCase();
   document.getElementById('homePage').style.display='none';
   document.getElementById('chatPage').style.display='flex';
-  renderMsgs();
+  let chatId = [myName, name].sort().join("_");
+  onValue(ref(db, 'chats/'+chatId), (snap)=>{
+    let msgs = snap.val() ? Object.values(snap.val()) : [];
+    let html="";
+    msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myName?'me':'other'}">${m.text}</div>` });
+    document.getElementById('msgs').innerHTML = html || `<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`;
+    document.getElementById('msgs').scrollTop = 99999;
+  });
 }
-function closeChat(){
+window.closeChat = function(){
   document.getElementById('chatPage').style.display='none';
   document.getElementById('homePage').style.display='block';
-  renderList();
 }
-function getMsgs(){
-  return JSON.parse(localStorage.getItem("friends_chat_"+current) || "[]");
-}
-function renderMsgs(){
-  let msgs = getMsgs();
-  if(msgs.length===0) msgs=[{text:"Hi dost! 👋", me:false}];
-  let h="";
-  msgs.forEach(m=>{ h+=`<div class="msg ${m.me?'me':'other'}">${m.text}</div>` });
-  document.getElementById('msgs').innerHTML=h;
-  document.getElementById('msgs').scrollTop = 9999;
-}
-function sendMsg(){
+window.sendMsg = function(){
   let inp = document.getElementById('msgInput');
-  let t = inp.value.trim();
-  if(!t) return;
-  let msgs = getMsgs();
-  if(msgs.length===0) msgs=[];
-  msgs.push({text:t, me:true});
-  localStorage.setItem("friends_chat_"+current, JSON.stringify(msgs));
+  let t = inp.value.trim(); if(!t) return;
+  let chatId = [myName, currentChat].sort().join("_");
+  push(ref(db, 'chats/'+chatId), {sender: myName, text: t, time: Date.now()});
   inp.value="";
-  renderMsgs();
-  setTimeout(()=>{
-    let m2 = JSON.parse(localStorage.getItem("friends_chat_"+current) || "[]");
-    m2.push({text:"Ok dost 👍", me:false});
-    localStorage.setItem("friends_chat_"+current, JSON.stringify(m2));
-    renderMsgs();
-  },1000);
 }
-document.getElementById('msgInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendMsg(); });
-renderList();
+document.getElementById('msgInput').addEventListener('keydown', e=>{ if(e.key==='Enter') window.sendMsg(); });
+window.renderList = renderList;
 </script>
 </body>
 </html>
