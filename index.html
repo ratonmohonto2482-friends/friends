@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Friends - OTP + Profile</title>
+<title>Friends - Gmail Login</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f0f2f5;padding-bottom:70px}
 .header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
@@ -21,37 +21,31 @@
 .inputBar{background:#fff;padding:8px;display:flex;gap:8px}.inputBar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;outline:0}
 .sendBtn{background:#00a884;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:20px}
 .page{position:fixed;inset:0;background:#00a884;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
-.page input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;text-align:center;outline:0}
-.page textarea{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:15px;margin-top:12px;text-align:center;outline:0;resize:none}
-.page button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px}
-#otpBox{display:none;width:100%;max-width:300px}
+.page input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;outline:0}
+.page textarea{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:15px;margin-top:12px;outline:0;resize:none}
+.page button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px;cursor:pointer}
 #profilePage{display:none;background:#fff;color:#333}
 #profilePage h2{color:#00a884;margin:0}
-#profilePage input,#profilePage textarea{text-align:left;border:1px solid #ddd;background:#f8f8f8}
+#profilePage input,#profilePage textarea{border:1px solid #ddd;background:#f8f8f8;text-align:left}
 #profilePage button{background:#00a884;color:#fff}
+.googleBtn{display:flex!important;align-items:center;justify-content:center;gap:10px}
 </style>
 </head>
 <body>
 
-<!-- 1. LOGIN - KHALI NUMBER + OTP -->
+<!-- 1. GMAIL LOGIN - FREE, NO BILLING -->
 <div id="login" class="page">
-<h1 style="font-size:38px;margin:0">Friends 💬</h1><p>মোবাইল নাম্বার দিয়া ঢুকো</p>
-<input id="phoneInput" placeholder="01XXXXXXXXX" type="tel" maxlength="11">
-<button id="sendBtn" onclick="sendOTP()">OTP পাঠাও ➤</button>
-<div id="otpBox">
-<input id="otpInput" placeholder="OTP - 6 সংখ্যা" type="tel" maxlength="6">
-<button onclick="verifyOTP()">Verify কইরা ঢুকো ✅</button>
-</div>
-<div id="recaptcha"></div>
-<p style="font-size:12px;opacity:.8">OTP ফোনে আসবো, ১ মিনিট অপেক্ষা করো</p>
+<h1 style="font-size:38px;margin:0">Friends 💬</h1><p>Gmail দিয়া ঢুকো - একদম ফ্রি</p>
+<button class="googleBtn" onclick="loginGmail()">🔴 G Gmail দিয়া ঢুকো</button>
+<p style="font-size:12px;opacity:.8">কোনো OTP / কার্ড লাগবো না</p>
 </div>
 
-<!-- 2. PROFILE TOIRI -->
+<!-- 2. PROFILE TOIRI - Name About Gmail -->
 <div id="profilePage" class="page">
 <h2>Profile তৈরি করো ✨</h2><p style="color:#666;font-size:14px;margin:5px 0 10px">একবারই করতে হইবো</p>
-<input id="pName" placeholder="তোমার Name - ex: Raton">
+<input id="pName" placeholder="তোমার Name">
 <textarea id="pAbout" rows="2" placeholder="About - ex: Ami Dhaka thaki, cricket kheli"></textarea>
-<input id="pGmail" placeholder="Gmail - ex: raton@gmail.com" type="email">
+<input id="pGmail" placeholder="Gmail" type="email" readonly style="opacity:.7">
 <button onclick="saveProfile()">Profile Save কইরা ঢুকো ➤</button>
 </div>
 
@@ -59,7 +53,7 @@
 <div id="homePage">
 <div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
 <div id="list"></div>
-<div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div><i>👤</i>Profile</div></div>
+<div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div onclick="logout()"> <i>🚪</i>Logout</div></div>
 </div>
 
 <!-- 4. CHAT -->
@@ -72,7 +66,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
   authDomain: "friends-fba25.firebaseapp.com",
@@ -85,41 +79,33 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
-let myPhone = localStorage.getItem("myPhone") || "";
+const provider = new GoogleAuthProvider();
+
+let myId = localStorage.getItem("myId") || "";
 let myName = localStorage.getItem("myName") || "";
+let myGmail = localStorage.getItem("myGmail") || "";
 let myProfile = null;
 let currentChat = "";
-let currentChatPhone = "";
-let confirmationResult = null;
+let currentChatId = "";
 
-// Age theke profile thakle direct home
-if(myPhone && myName){
+function keyFromGmail(gmail){ return gmail.toLowerCase().replace(/[^a-z0-9]/g,"_"); }
+
+if(myId && myName){
   document.getElementById('login').style.display='none';
   document.getElementById('meLabel').innerText = "Hi, "+myName;
 }
 
-window.sendOTP = async function(){
-  let ph = document.getElementById('phoneInput').value.trim();
-  if(ph.length!==11 || !ph.startsWith("01")) return alert("সঠিক 11 সংখ্যার নাম্বার দাও দোস্তো! ex: 01712345678");
-  myPhone = ph; localStorage.setItem("myPhone", ph);
-  document.getElementById('sendBtn').innerText = "OTP যাইতেছে...";
-  if(!window.recaptchaVerifier){ window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', {size:'invisible'}); }
-  let bdPhone = "+880" + ph.substring(1);
+window.loginGmail = async function(){
   try{
-    confirmationResult = await signInWithPhoneNumber(auth, bdPhone, window.recaptchaVerifier);
-    document.getElementById('otpBox').style.display='block';
-    document.getElementById('sendBtn').innerText = "OTP আবার পাঠাও";
-    alert("OTP পাঠানো হইছে! ফোন চেক করো");
-  }catch(e){ alert("OTP যায় নাই: "+e.message); document.getElementById('sendBtn').innerText="OTP পাঠাও ➤"; }
-}
+    let result = await signInWithPopup(auth, provider);
+    let user = result.user;
+    myGmail = user.email;
+    myId = keyFromGmail(myGmail);
+    localStorage.setItem("myId", myId);
+    localStorage.setItem("myGmail", myGmail);
 
-window.verifyOTP = async function(){
-  let code = document.getElementById('otpInput').value.trim();
-  if(code.length!==6) return alert("6 সংখ্যার OTP দাও");
-  try{
-    await confirmationResult.confirm(code);
-    // Profile age ache kina check
-    let snap = await get(ref(db, 'users/'+myPhone));
+    // Ager account ache kina check
+    let snap = await get(ref(db, 'users/'+myId));
     if(snap.exists()){
       myProfile = snap.val();
       myName = myProfile.name; localStorage.setItem("myName", myName);
@@ -130,8 +116,10 @@ window.verifyOTP = async function(){
       // Notun - Profile banate hobe
       document.getElementById('login').style.display='none';
       document.getElementById('profilePage').style.display='flex';
+      document.getElementById('pName').value = user.displayName || "";
+      document.getElementById('pGmail').value = myGmail;
     }
-  }catch(e){ alert("OTP ভুল হইছে!"); }
+  }catch(e){ alert("Gmail Login হয় নাই: "+e.message); }
 }
 
 window.saveProfile = async function(){
@@ -140,37 +128,41 @@ window.saveProfile = async function(){
   let gmail = document.getElementById('pGmail').value.trim();
   if(!name) return alert("Name দাও!");
   if(!about) return alert("About লিখো!");
-  if(!gmail || !gmail.includes("@")) return alert("সঠিক Gmail দাও!");
+  if(!gmail) return alert("Gmail নাই!");
   myName = name; localStorage.setItem("myName", name);
-  myProfile = {name:name, about:about, gmail:gmail, phone:myPhone, created:Date.now()};
-  await set(ref(db, 'users/'+myPhone), myProfile);
+  myProfile = {name:name, about:about, gmail:gmail, id:myId, created:Date.now()};
+  await set(ref(db, 'users/'+myId), myProfile);
   document.getElementById('profilePage').style.display='none';
   document.getElementById('meLabel').innerText = "Hi, "+name;
   alert("Profile তৈরি হইছে! Welcome "+name+" 🎉");
 }
 
+window.logout = async function(){
+  await signOut(auth); localStorage.clear(); location.reload();
+}
+
 // Friend List
 onValue(ref(db, 'users'), (snap)=>{
   let users = snap.val() || {}; let h="";
-  Object.keys(users).forEach(phone=>{
-    if(phone===myPhone) return;
-    let u = users[phone];
-    h+=`<div class="friend" onclick="openChat('${phone}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p><p style="color:#00a884;font-size:11px">${u.gmail||''}</p></div><div>🟢</div></div>`;
+  Object.keys(users).forEach(id=>{
+    if(id===myId) return;
+    let u = users[id];
+    h+=`<div class="friend" onclick="openChat('${id}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p><p style="color:#00a884;font-size:11px">${u.gmail||''}</p></div><div>🟢</div></div>`;
   });
-  if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও নাম্বার দিয়া ঢুকলেই দেখা যাইবো।</div>`;
+  if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও Gmail দিয়া ঢুকলেই দেখা যাইবো।</div>`;
   document.getElementById('list').innerHTML=h;
 });
 
-window.openChat = function(phone, name){
-  currentChatPhone = phone; currentChat = name;
+window.openChat = function(id, name){
+  currentChatId = id; currentChat = name;
   document.getElementById('chatName').innerHTML = name+"<small>Online</small>";
   document.getElementById('chatAvatar').innerText = name[0].toUpperCase();
   document.getElementById('homePage').style.display='none';
   document.getElementById('chatPage').style.display='flex';
-  let chatId = [myPhone, phone].sort().join("_");
+  let chatId = [myId, id].sort().join("_");
   onValue(ref(db, 'chats/'+chatId), (snap)=>{
     let msgs = snap.val() ? Object.values(snap.val()) : [];
-    let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myPhone?'me':'other'}">${m.text}</div>` });
+    let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}</div>` });
     document.getElementById('msgs').innerHTML = html || `<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`;
     document.getElementById('msgs').scrollTop = 99999;
   });
@@ -178,8 +170,8 @@ window.openChat = function(phone, name){
 window.closeChat = function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
 window.sendMsg = function(){
   let inp = document.getElementById('msgInput'); let t = inp.value.trim(); if(!t) return;
-  let chatId = [myPhone, currentChatPhone].sort().join("_");
-  push(ref(db, 'chats/'+chatId), {sender: myPhone, text: t, time: Date.now()});
+  let chatId = [myId, currentChatId].sort().join("_");
+  push(ref(db, 'chats/'+chatId), {sender: myId, text: t, time: Date.now()});
   inp.value="";
 }
 document.getElementById('msgInput').addEventListener('keydown', e=>{ if(e.key==='Enter') window.sendMsg(); });
