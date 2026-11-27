@@ -33,14 +33,12 @@
 </head>
 <body>
 
-<!-- 1. GMAIL LOGIN - FREE, NO BILLING -->
 <div id="login" class="page">
 <h1 style="font-size:38px;margin:0">Friends 💬</h1><p>Gmail দিয়া ঢুকো - একদম ফ্রি</p>
-<button class="googleBtn" onclick="loginGmail()">🔴 G Gmail দিয়া ঢুকো</button>
-<p style="font-size:12px;opacity:.8">কোনো OTP / কার্ড লাগবো না</p>
+<button class="googleBtn" id="gmailBtn" onclick="loginGmail()">🔴 G Gmail দিয়া ঢুকো</button>
+<p id="loginMsg" style="font-size:13px;opacity:.9"></p>
 </div>
 
-<!-- 2. PROFILE TOIRI - Name About Gmail -->
 <div id="profilePage" class="page">
 <h2>Profile তৈরি করো ✨</h2><p style="color:#666;font-size:14px;margin:5px 0 10px">একবারই করতে হইবো</p>
 <input id="pName" placeholder="তোমার Name">
@@ -49,14 +47,12 @@
 <button onclick="saveProfile()">Profile Save কইরা ঢুকো ➤</button>
 </div>
 
-<!-- 3. HOME -->
 <div id="homePage">
 <div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
 <div id="list"></div>
 <div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div onclick="logout()"> <i>🚪</i>Logout</div></div>
 </div>
 
-<!-- 4. CHAT -->
 <div id="chatPage">
 <div class="chat-head"><button onclick="closeChat()">⬅</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name<small>Online</small></h3></div>
 <div id="msgs"></div>
@@ -66,7 +62,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
   authDomain: "friends-fba25.firebaseapp.com",
@@ -95,31 +91,41 @@ if(myId && myName){
   document.getElementById('meLabel').innerText = "Hi, "+myName;
 }
 
-window.loginGmail = async function(){
-  try{
-    let result = await signInWithPopup(auth, provider);
-    let user = result.user;
-    myGmail = user.email;
-    myId = keyFromGmail(myGmail);
-    localStorage.setItem("myId", myId);
-    localStorage.setItem("myGmail", myGmail);
+async function handleUser(user){
+  if(!user) return;
+  myGmail = user.email;
+  myId = keyFromGmail(myGmail);
+  localStorage.setItem("myId", myId);
+  localStorage.setItem("myGmail", myGmail);
+  document.getElementById('loginMsg').innerText = "Gmail পাইছি, চেক করতেছি...";
+  let snap = await get(ref(db, 'users/'+myId));
+  if(snap.exists()){
+    myProfile = snap.val();
+    myName = myProfile.name; localStorage.setItem("myName", myName);
+    document.getElementById('login').style.display='none';
+    document.getElementById('meLabel').innerText = "Hi, "+myName;
+  } else {
+    document.getElementById('login').style.display='none';
+    document.getElementById('profilePage').style.display='flex';
+    document.getElementById('pName').value = user.displayName || "";
+    document.getElementById('pGmail').value = myGmail;
+  }
+}
 
-    // Ager account ache kina check
-    let snap = await get(ref(db, 'users/'+myId));
-    if(snap.exists()){
-      myProfile = snap.val();
-      myName = myProfile.name; localStorage.setItem("myName", myName);
-      document.getElementById('login').style.display='none';
-      document.getElementById('meLabel').innerText = "Hi, "+myName;
-      alert("Welcome back "+myName+"! 🎉");
-    } else {
-      // Notun - Profile banate hobe
-      document.getElementById('login').style.display='none';
-      document.getElementById('profilePage').style.display='flex';
-      document.getElementById('pName').value = user.displayName || "";
-      document.getElementById('pGmail').value = myGmail;
-    }
-  }catch(e){ alert("Gmail Login হয় নাই: "+e.message); }
+// 1. Redirect theke firle ekhane dhukbe
+getRedirectResult(auth).then((result)=>{
+  if(result && result.user){ handleUser(result.user); }
+}).catch(e=>{ document.getElementById('loginMsg').innerText = "Error: "+e.message; });
+
+// 2. Age login thakle auto dhukbe
+onAuthStateChanged(auth, (user)=>{
+  if(user && !myId){ handleUser(user); }
+});
+
+window.loginGmail = async function(){
+  document.getElementById('gmailBtn').innerText = "Gmail খুলতেছে... অপেক্ষা করো";
+  document.getElementById('loginMsg').innerText = "Gmail পেজে নিয়া যাইতেছে...";
+  await signInWithRedirect(auth, provider);
 }
 
 window.saveProfile = async function(){
@@ -128,7 +134,6 @@ window.saveProfile = async function(){
   let gmail = document.getElementById('pGmail').value.trim();
   if(!name) return alert("Name দাও!");
   if(!about) return alert("About লিখো!");
-  if(!gmail) return alert("Gmail নাই!");
   myName = name; localStorage.setItem("myName", name);
   myProfile = {name:name, about:about, gmail:gmail, id:myId, created:Date.now()};
   await set(ref(db, 'users/'+myId), myProfile);
@@ -141,7 +146,6 @@ window.logout = async function(){
   await signOut(auth); localStorage.clear(); location.reload();
 }
 
-// Friend List
 onValue(ref(db, 'users'), (snap)=>{
   let users = snap.val() || {}; let h="";
   Object.keys(users).forEach(id=>{
