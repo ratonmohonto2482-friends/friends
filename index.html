@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Friends - OTP Login</title>
+<title>Friends - OTP + Profile</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f0f2f5;padding-bottom:70px}
 .header{background:#00a884;color:#fff;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
 .header h1{margin:0;font-size:24px}
 .friend{background:#fff;margin:8px 10px;padding:12px;border-radius:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
-.friend h3{margin:0}.friend p{margin:3px 0 0;color:#666;font-size:13px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+.friend h3{margin:0}.friend p{margin:3px 0 0;color:#666;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:10px 0}
 .bottom div{flex:1;text-align:center;font-size:12px;color:#666}.bottom div.active{color:#00a884;font-weight:800}.bottom div i{font-size:22px;display:block;font-style:normal}
 #chatPage{display:none;position:fixed;inset:0;background:#ece5dd;flex-direction:column;z-index:20}
@@ -20,32 +20,49 @@
 .msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:15px}.me{align-self:flex-end;background:#d9fdd3}.other{align-self:flex-start;background:#fff}
 .inputBar{background:#fff;padding:8px;display:flex;gap:8px}.inputBar input{flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;outline:0}
 .sendBtn{background:#00a884;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:20px}
-#login{position:fixed;inset:0;background:#00a884;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
-#login input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;text-align:center}
-#login button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px}
+.page{position:fixed;inset:0;background:#00a884;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
+.page input{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:16px;margin-top:12px;text-align:center;outline:0}
+.page textarea{padding:14px;width:100%;max-width:300px;border-radius:12px;border:0;font-size:15px;margin-top:12px;text-align:center;outline:0;resize:none}
+.page button{padding:14px;width:100%;max-width:300px;border:0;border-radius:12px;background:#fff;color:#00a884;font-weight:800;font-size:16px;margin-top:12px}
 #otpBox{display:none;width:100%;max-width:300px}
+#profilePage{display:none;background:#fff;color:#333}
+#profilePage h2{color:#00a884;margin:0}
+#profilePage input,#profilePage textarea{text-align:left;border:1px solid #ddd;background:#f8f8f8}
+#profilePage button{background:#00a884;color:#fff}
 </style>
 </head>
 <body>
-<div id="login">
+
+<!-- 1. LOGIN - KHALI NUMBER + OTP -->
+<div id="login" class="page">
 <h1 style="font-size:38px;margin:0">Friends 💬</h1><p>মোবাইল নাম্বার দিয়া ঢুকো</p>
 <input id="phoneInput" placeholder="01XXXXXXXXX" type="tel" maxlength="11">
-<input id="nameInput" placeholder="তোমার নাম - ex: Raton">
 <button id="sendBtn" onclick="sendOTP()">OTP পাঠাও ➤</button>
 <div id="otpBox">
 <input id="otpInput" placeholder="OTP - 6 সংখ্যা" type="tel" maxlength="6">
 <button onclick="verifyOTP()">Verify কইরা ঢুকো ✅</button>
 </div>
 <div id="recaptcha"></div>
-<p style="font-size:12px;opacity:.8;margin-top:10px">OTP ফোনে আসবো, ১ মিনিট অপেক্ষা করো</p>
+<p style="font-size:12px;opacity:.8">OTP ফোনে আসবো, ১ মিনিট অপেক্ষা করো</p>
 </div>
 
+<!-- 2. PROFILE TOIRI -->
+<div id="profilePage" class="page">
+<h2>Profile তৈরি করো ✨</h2><p style="color:#666;font-size:14px;margin:5px 0 10px">একবারই করতে হইবো</p>
+<input id="pName" placeholder="তোমার Name - ex: Raton">
+<textarea id="pAbout" rows="2" placeholder="About - ex: Ami Dhaka thaki, cricket kheli"></textarea>
+<input id="pGmail" placeholder="Gmail - ex: raton@gmail.com" type="email">
+<button onclick="saveProfile()">Profile Save কইরা ঢুকো ➤</button>
+</div>
+
+<!-- 3. HOME -->
 <div id="homePage">
 <div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
 <div id="list"></div>
 <div class="bottom"><div class="active"><i>💬</i>Chats</div><div><i>👥</i>Friends</div><div><i>📞</i>Calls</div><div><i>👤</i>Profile</div></div>
 </div>
 
+<!-- 4. CHAT -->
 <div id="chatPage">
 <div class="chat-head"><button onclick="closeChat()">⬅</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name<small>Online</small></h3></div>
 <div id="msgs"></div>
@@ -54,9 +71,8 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, push, onValue, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getDatabase, ref, push, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
   authDomain: "friends-fba25.firebaseapp.com",
@@ -69,24 +85,25 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
-let myName = localStorage.getItem("myName") || "";
 let myPhone = localStorage.getItem("myPhone") || "";
+let myName = localStorage.getItem("myName") || "";
+let myProfile = null;
 let currentChat = "";
+let currentChatPhone = "";
 let confirmationResult = null;
 
-if(myName && myPhone){ document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText = "Hi, "+myName; }
+// Age theke profile thakle direct home
+if(myPhone && myName){
+  document.getElementById('login').style.display='none';
+  document.getElementById('meLabel').innerText = "Hi, "+myName;
+}
 
 window.sendOTP = async function(){
   let ph = document.getElementById('phoneInput').value.trim();
-  let nm = document.getElementById('nameInput').value.trim();
-  if(ph.length!==11) return alert("সঠিক 11 সংখ্যার নাম্বার দাও দোস্তো!");
-  if(!nm) return alert("নাম দাও!");
-  myName = nm; myPhone = ph;
-  localStorage.setItem("myName", nm); localStorage.setItem("myPhone", ph);
+  if(ph.length!==11 || !ph.startsWith("01")) return alert("সঠিক 11 সংখ্যার নাম্বার দাও দোস্তো! ex: 01712345678");
+  myPhone = ph; localStorage.setItem("myPhone", ph);
   document.getElementById('sendBtn').innerText = "OTP যাইতেছে...";
-  if(!window.recaptchaVerifier){
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', {size:'invisible'});
-  }
+  if(!window.recaptchaVerifier){ window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', {size:'invisible'}); }
   let bdPhone = "+880" + ph.substring(1);
   try{
     confirmationResult = await signInWithPhoneNumber(auth, bdPhone, window.recaptchaVerifier);
@@ -95,36 +112,65 @@ window.sendOTP = async function(){
     alert("OTP পাঠানো হইছে! ফোন চেক করো");
   }catch(e){ alert("OTP যায় নাই: "+e.message); document.getElementById('sendBtn').innerText="OTP পাঠাও ➤"; }
 }
+
 window.verifyOTP = async function(){
   let code = document.getElementById('otpInput').value.trim();
   if(code.length!==6) return alert("6 সংখ্যার OTP দাও");
   try{
     await confirmationResult.confirm(code);
-    document.getElementById('login').style.display='none';
-    document.getElementById('meLabel').innerText = "Hi, "+myName;
-    set(ref(db, 'users/'+myName), {name:myName, phone:myPhone, lastSeen:Date.now()});
-    alert("Welcome "+myName+"! 🎉");
+    // Profile age ache kina check
+    let snap = await get(ref(db, 'users/'+myPhone));
+    if(snap.exists()){
+      myProfile = snap.val();
+      myName = myProfile.name; localStorage.setItem("myName", myName);
+      document.getElementById('login').style.display='none';
+      document.getElementById('meLabel').innerText = "Hi, "+myName;
+      alert("Welcome back "+myName+"! 🎉");
+    } else {
+      // Notun - Profile banate hobe
+      document.getElementById('login').style.display='none';
+      document.getElementById('profilePage').style.display='flex';
+    }
   }catch(e){ alert("OTP ভুল হইছে!"); }
 }
+
+window.saveProfile = async function(){
+  let name = document.getElementById('pName').value.trim();
+  let about = document.getElementById('pAbout').value.trim();
+  let gmail = document.getElementById('pGmail').value.trim();
+  if(!name) return alert("Name দাও!");
+  if(!about) return alert("About লিখো!");
+  if(!gmail || !gmail.includes("@")) return alert("সঠিক Gmail দাও!");
+  myName = name; localStorage.setItem("myName", name);
+  myProfile = {name:name, about:about, gmail:gmail, phone:myPhone, created:Date.now()};
+  await set(ref(db, 'users/'+myPhone), myProfile);
+  document.getElementById('profilePage').style.display='none';
+  document.getElementById('meLabel').innerText = "Hi, "+name;
+  alert("Profile তৈরি হইছে! Welcome "+name+" 🎉");
+}
+
+// Friend List
 onValue(ref(db, 'users'), (snap)=>{
   let users = snap.val() || {}; let h="";
-  Object.keys(users).forEach(name=>{
-    if(name===myName) return;
-    h+=`<div class="friend" onclick="openChat('${name}')"><div class="avatar">${name[0].toUpperCase()}</div><div><h3>${name}</h3><p>${users[name].phone||''} - Tap to chat</p></div><div>🟢</div></div>`;
+  Object.keys(users).forEach(phone=>{
+    if(phone===myPhone) return;
+    let u = users[phone];
+    h+=`<div class="friend" onclick="openChat('${phone}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p><p style="color:#00a884;font-size:11px">${u.gmail||''}</p></div><div>🟢</div></div>`;
   });
   if(!h) h=`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ ঢুকে নাই।<br>লিংকটা বন্ধুরে দাও, ও নাম্বার দিয়া ঢুকলেই দেখা যাইবো।</div>`;
   document.getElementById('list').innerHTML=h;
 });
-window.openChat = function(name){
-  currentChat = name;
+
+window.openChat = function(phone, name){
+  currentChatPhone = phone; currentChat = name;
   document.getElementById('chatName').innerHTML = name+"<small>Online</small>";
   document.getElementById('chatAvatar').innerText = name[0].toUpperCase();
   document.getElementById('homePage').style.display='none';
   document.getElementById('chatPage').style.display='flex';
-  let chatId = [myName, name].sort().join("_");
+  let chatId = [myPhone, phone].sort().join("_");
   onValue(ref(db, 'chats/'+chatId), (snap)=>{
     let msgs = snap.val() ? Object.values(snap.val()) : [];
-    let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myName?'me':'other'}">${m.text}</div>` });
+    let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myPhone?'me':'other'}">${m.text}</div>` });
     document.getElementById('msgs').innerHTML = html || `<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`;
     document.getElementById('msgs').scrollTop = 99999;
   });
@@ -132,8 +178,8 @@ window.openChat = function(name){
 window.closeChat = function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
 window.sendMsg = function(){
   let inp = document.getElementById('msgInput'); let t = inp.value.trim(); if(!t) return;
-  let chatId = [myName, currentChat].sort().join("_");
-  push(ref(db, 'chats/'+chatId), {sender: myName, text: t, time: Date.now()});
+  let chatId = [myPhone, currentChatPhone].sort().join("_");
+  push(ref(db, 'chats/'+chatId), {sender: myPhone, text: t, time: Date.now()});
   inp.value="";
 }
 document.getElementById('msgInput').addEventListener('keydown', e=>{ if(e.key==='Enter') window.sendMsg(); });
