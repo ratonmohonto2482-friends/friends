@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile Privacy - Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#000;color:#fff}
+.top{padding:16px;display:flex;align-items:center;gap:16px}
+.top button{background:none;border:0;color:#fff;font-size:30px}
+.top h3{margin:0;font-size:26px;font-weight:600}
+.card{background:#1a1a1a;margin:14px 16px;border-radius:20px;padding:6px 16px}
+.row{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.row:last-child{border:0}
+.row .t1{flex:1;font-size:20px}
+.row .r{color:#888;font-size:19px}
+.label{padding:6px 20px 0;color:#fff;font-size:21px;font-weight:600}
+.switch{width:52px;height:30px;background:#00c853;border-radius:20px;position:relative;transition:.2s}
+.switch.off{background:#555}
+.switch:after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}
+.switch.off:after{right:25px}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.popup .box{background:#1c1c1c;width:100%;border-radius:20px 20px 0 0;padding:10px 0 20px}
+.popup .box div{padding:16px 20px;font-size:20px;cursor:pointer}
+.popup .box div.sel{color:#0099ff}
+</style>
+</head>
+<body>
+<div class="top"><button onclick="location.href='profile.html'">←</button><h3>Profile Privacy</h3></div>
+
+<div class="card">
+<div class="row" onclick="togglePrivacy('blockShot',this)"><div class="t1">Block Screenshot for Profile</div><span class="r" id="blockShotTxt">On</span><span>›</span></div>
+<div class="row" onclick="togglePrivacy('lockProfile',this)"><div class="t1">Lock Profile</div><span class="r" id="lockProfileTxt">On</span><span>›</span></div>
+</div>
+
+<div class="label">Who Can See My Profile</div>
+<div class="card">
+<div class="row" onclick="openPick('avatarWho')"><div class="t1">Avatar</div><span class="r" id="avatarWho">Nobody</span><span>›</span></div>
+<div class="row" onclick="openPick('friendsIdWho')"><div class="t1">Friends ID</div><span class="r" id="friendsIdWho">Nobody</span><span>›</span></div>
+<div class="row" onclick="openPick('voiceWho')"><div class="t1">VoiceClub</div><span class="r" id="voiceWho">Nobody</span><span>›</span></div>
+<div class="row" onclick="openPick('storyWho')"><div class="t1">Story Albums</div><span class="r" id="storyWho">My Contacts</span><span>›</span></div>
+</div>
+
+<div class="popup" id="pickPopup"><div class="box">
+<div style="text-align:center;color:#888;font-size:16px">Select Who Can See</div>
+<div onclick="pickVal('Everyone')">Everyone</div>
+<div onclick="pickVal('My Contacts')">My Contacts</div>
+<div onclick="pickVal('Nobody')">Nobody</div>
+<div onclick="closePick()" style="color:#ff3b30;text-align:center">Cancel</div>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myId = localStorage.getItem("myId") || "";
+let privacy = { blockShot:"On", lockProfile:"On", avatarWho:"Nobody", friendsIdWho:"Nobody", voiceWho:"Nobody", storyWho:"My Contacts" };
+let curPick = "";
+if(myId){
+  onValue(ref(db,'users/'+myId+'/privacy'), snap=>{
+    let p = snap.val(); if(p){ privacy={...privacy,...p}; }
+    render();
+  });
+}
+function render(){
+  document.getElementById('blockShotTxt').innerText=privacy.blockShot;
+  document.getElementById('lockProfileTxt').innerText=privacy.lockProfile;
+  document.getElementById('avatarWho').innerText=privacy.avatarWho;
+  document.getElementById('friendsIdWho').innerText=privacy.friendsIdWho;
+  document.getElementById('voiceWho').innerText=privacy.voiceWho;
+  document.getElementById('storyWho').innerText=privacy.storyWho;
+}
+render();
+window.togglePrivacy = async function(key, el){
+  privacy[key] = privacy[key]==="On" ? "Off" : "On";
+  render();
+  if(myId) await update(ref(db,'users/'+myId+'/privacy'), {[key]:privacy[key]});
+};
+window.openPick = function(key){ curPick=key; document.getElementById('pickPopup').style.display='flex'; };
+window.closePick = function(){ document.getElementById('pickPopup').style.display='none'; };
+window.pickVal = async function(val){
+  privacy[curPick]=val; render(); closePick();
+  if(myId) await update(ref(db,'users/'+myId+'/privacy'), {[curPick]:val});
+};
+</script>
+</body>
+</html>
