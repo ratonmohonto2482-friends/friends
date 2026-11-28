@@ -27,11 +27,14 @@
 #profilePage input,#profilePage textarea{border:1px solid #ddd;background:#f8f8f8}
 #profilePage button{background:#00a884;color:#fff}
 
-/* --- WELCOME PAGE - BUTTON NICHE --- */
+/* --- WELCOME PAGE --- */
 #welcomePage{position:fixed;inset:0;background:#000;z-index:200;display:flex;flex-direction:column}
 #welcomePage img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-#welcomePage .overlay{position:relative;z-index:2;margin-top:auto;padding:0 20px 12px;background:transparent;text-align:center}
-#welcomePage button{width:100%;max-width:300px;padding:15px;border:0;border-radius:30px;background:#00a884;color:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,.5)}
+#welcomePage .overlay{position:relative;z-index:2;margin-top:auto;padding:25px 20px 30px;background:linear-gradient(transparent, rgba(0,0,0,.9));text-align:center;color:#fff}
+#welcomePage .overlay h1{margin:0;font-size:32px}
+#welcomePage .overlay p{margin:8px 0;opacity:.9}
+#welcomePage button{width:100%;max-width:300px;padding:15px;border:0;border-radius:30px;background:#00a884;color:#fff;font-weight:800;font-size:18px;margin-top:12px;cursor:pointer}
+#welcomePage small{font-size:12px;opacity:.7}
 </style>
 </head>
 <body>
@@ -40,7 +43,10 @@
 <div id="welcomePage">
   <img src="welcome.jpg">
   <div class="overlay">
+    <h1>Friends 💬</h1>
+    <p>Welcome To Friends</p>
     <button onclick="goLogin()">Start Now ➤</button>
+    <p><small>Sarthok Mohonto Raton</small></p>
   </div>
 </div>
 
@@ -99,8 +105,10 @@ let alreadyHandled = false;
 function keyFromGmail(g){ return g.toLowerCase().replace(/[^a-z0-9]/g,"_"); }
 function showMsg(t){ document.getElementById('loginMsg').innerText = t; }
 
+// Welcome -> Login
 window.goLogin = function(){
   document.getElementById('welcomePage').style.display='none';
+  // আগে থেকে লগইন থাকলে লগইন পেজ দেখাবো না, হোমেই থাকবে
   if(myId && myName){
     document.getElementById('login').style.display='none';
   } else {
