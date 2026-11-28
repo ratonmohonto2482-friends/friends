@@ -27,44 +27,46 @@
 </head>
 <body>
 <div class="top"><button onclick="location.href='Home.html'">✕</button><h3>Me</h3><span>☀️</span><span style="margin-left:14px">⊞</span></div>
-
 <div class="profile" onclick="location.href='profile.html'">
 <div class="pic" id="mainPic">S<b>📷</b></div>
-<div style="flex:1;min-width:0">
-<h3 id="mainName">Loading...</h3>
-<p>imo ID: <span id="mainId">...</span><br>Phone: <span id="mainPhone">Add Number</span> <span style="color:#0099ff">✓</span></p>
-</div>
-<span style="color:#888;font-size:24px">›</span>
-</div>
-
-<div class="card">
-<div class="menuItem" onclick="location.href='profile.html'"><i class="blue">⇄</i><div class="t1">Switch Account</div><span class="r">›</span></div>
-</div>
-
+<div style="flex:1;min-width:0"><h3 id="mainName">Loading...</h3><p>Friends ID: <span id="mainId">...</span><br>Phone: <span id="mainPhone">Add Number</span> <span style="color:#0099ff">✓</span></p></div><span style="color:#888;font-size:24px">›</span></div>
+<div class="card"><div class="menuItem" onclick="location.href='profile.html'"><i class="blue">⇄</i><div class="t1">Switch Account</div><span class="r">›</span></div></div>
 <div class="card">
 <div class="menuItem" onclick="location.href='privacy.html'"><i class="blue">🛡️</i><div class="t1">Security & Privacy</div><span class="r">Privacy Mode ›</span></div>
 <div class="menuItem" onclick="location.href='settings.html'"><i class="blue">⚙️</i><div class="t1">Settings</div><span class="r">›</span></div>
 </div>
-
 <div class="card">
 <div class="menuItem" onclick="location.href='voice.html'"><i class="blue">🎙️</i><div class="t1">imo Voice</div><span class="r">›</span></div>
 <div class="menuItem" onclick="location.href='premium.html'"><i class="yellow">👑</i><div class="t1">Premium</div><span class="r">›</span></div>
 <div class="menuItem" onclick="location.href='files.html'"><i class="yellow">📁</i><div class="t1">My Files</div><span class="r">›</span></div>
 </div>
-
 <div class="card">
 <div class="menuItem" onclick="location.href='ibubble.html'"><i class="orange">🫧</i><div class="t1">iBubble</div><span class="r">›</span></div>
 <div class="menuItem" onclick="location.href='share.html'"><i class="blue">↗️</i><div class="t1">Share imo</div><span class="r">Share imo ›</span></div>
 <div class="menuItem" onclick="location.href='help.html'"><i class="blue">💬</i><div class="t1">Help & Feedback</div><span class="r">Get imo for Free ›</span></div>
 </div>
 
-<script>
-let myName=localStorage.getItem("myName")||"Sarthok";
-let myGmail=localStorage.getItem("myGmail")||"";
-document.getElementById('mainName').innerText=myName;
-document.getElementById('mainPic').childNodes[0].textContent=myName[0]?.toUpperCase()||"S";
-document.getElementById('mainId').innerText=myGmail.split('@')[0]||"sarthokmohontoraton";
-document.getElementById('mainPhone').innerText=localStorage.getItem('myPhone')||"1737912094";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myId = localStorage.getItem("myId") || "";
+let myName = localStorage.getItem("myName") || "Sarthok";
+let myGmail = localStorage.getItem("myGmail") || "";
+document.getElementById('mainName').innerText = myName;
+document.getElementById('mainPic').childNodes[0].textContent = myName[0]?.toUpperCase()||"S";
+document.getElementById('mainId').innerText = myGmail.split('@')[0] || "sarthokmohontoraton";
+document.getElementById('mainPhone').innerText = localStorage.getItem('myPhone') || "1737912094";
+if(myId){
+  onValue(ref(db,'users/'+myId), snap=>{
+    let u = snap.val(); if(!u) return;
+    if(u.name){ myName=u.name; localStorage.setItem("myName",myName); document.getElementById('mainName').innerText=myName; }
+    if(u.pic){ document.getElementById('mainPic').innerHTML=`<img src="${u.pic}"><b>📷</b>`; }
+    if(u.phone){ document.getElementById('mainPhone').innerText=u.phone; }
+  });
+}
 </script>
 </body>
 </html>
