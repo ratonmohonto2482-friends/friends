@@ -55,7 +55,15 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
+const firebaseConfig = {
+apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
+authDomain: "friends-fba25.firebaseapp.com",
+databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com",
+projectId: "friends-fba25",
+storageBucket: "friends-fba25.firebasestorage.app",
+messagingSenderId: "242996060062",
+appId: "1:242996060062:web:28c9eb95c21dd1acc7408f"
+};
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
@@ -64,42 +72,73 @@ let myId = localStorage.getItem("myId") || "";
 let myName = localStorage.getItem("myName") || "";
 let myGmail = localStorage.getItem("myGmail") || "";
 let currentChatId = "";
-let handled = false;
+let alreadyHandled = false;
 function keyFromGmail(g){ return g.toLowerCase().replace(/[^a-z0-9]/g,"_"); }
 function showMsg(t){ document.getElementById('loginMsg').innerText = t; }
-if(myId && myName){ document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText="Hi, "+myName; }
 async function handleUser(user){
-  if(!user || handled) return;
-  handled = true;
-  try{
-    showMsg("Gmail পাইছি: "+user.email);
-    myGmail=user.email; myId=keyFromGmail(myGmail);
-    localStorage.setItem("myId",myId); localStorage.setItem("myGmail",myGmail);
-    let snap = await get(ref(db,'users/'+myId));
-    if(snap.exists()){
-      let p=snap.val(); myName=p.name; localStorage.setItem("myName",myName);
-      document.getElementById('login').style.display='none'; document.getElementById('meLabel').innerText="Hi, "+myName;
-    } else {
-      document.getElementById('login').style.display='none';
-      document.getElementById('profilePage').style.display='flex';
-      document.getElementById('pName').value=user.displayName||"";
-      document.getElementById('pGmail').value=myGmail;
-    }
-  }catch(e){ showMsg("ERROR: "+e.message); handled=false; }
+if(!user || alreadyHandled) return;
+alreadyHandled = true;
+try{
+showMsg("Gmail পাইছি: "+user.email);
+myGmail=user.email; myId=keyFromGmail(myGmail);
+localStorage.setItem("myId",myId); localStorage.setItem("myGmail",myGmail);
+let snap = await get(ref(db,'users/'+myId));
+if(snap.exists()){
+let p=snap.val(); myName=p.name; localStorage.setItem("myName",myName);
+document.getElementById('login').style.display='none';
+document.getElementById('profilePage').style.display='none';
+document.getElementById('meLabel').innerText="Hi, "+myName;
+} else {
+document.getElementById('login').style.display='none';
+document.getElementById('profilePage').style.display='flex';
+document.getElementById('pName').value=user.displayName||"";
+document.getElementById('pGmail').value=myGmail;
+}
+}catch(e){ showMsg("ERROR: "+e.message); alreadyHandled=false; }
 }
 getRedirectResult(auth).then(r=>{ if(r && r.user) handleUser(r.user); }).catch(e=>{ showMsg("Redirect Error: "+e.message); });
 onAuthStateChanged(auth, u=>{ if(u) handleUser(u); });
 window.loginGmail=async function(){ showMsg("Gmail পেজে নিয়া যাইতেছে..."); await signInWithRedirect(auth,provider); }
 window.saveProfile=async function(){
-  let name=document.getElementById('pName').value.trim(); let about=document.getElementById('pAbout').value.trim(); let gmail=document.getElementById('pGmail').value.trim();
-  if(!name) return alert("Name দাও!"); if(!about) return alert("About লিখো!");
-  try{ myName=name; localStorage.setItem("myName",name); await set(ref(db,'users/'+myId),{name:name,about:about,gmail:gmail,id:myId,created:Date.now()}); document.getElementById('profilePage').style.display='none'; document.getElementById('meLabel').innerText="Hi, "+name; alert("Welcome "+name); }catch(e){ alert("Save Error: "+e.message); }
+let name=document.getElementById('pName').value.trim();
+let about=document.getElementById('pAbout').value.trim();
+let gmail=document.getElementById('pGmail').value.trim();
+if(!name) return alert("Name দাও!");
+if(!about) return alert("About লিখো!");
+try{
+myName=name; localStorage.setItem("myName",name);
+await set(ref(db,'users/'+myId),{name:name,about:about,gmail:gmail,id:myId,created:Date.now()});
+document.getElementById('profilePage').style.display='none';
+document.getElementById('meLabel').innerText="Hi, "+name;
+alert("Welcome "+name);
+}catch(e){ alert("Save Error: "+e.message); }
 }
 window.logout=async function(){ await signOut(auth); localStorage.clear(); location.reload(); }
-onValue(ref(db,'users'), snap=>{ let users=snap.val()||{}; let h=""; Object.keys(users).forEach(id=>{ if(id===myId) return; let u=users[id]; h+=`<div class="friend" onclick="openChat('${id}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p></div></div>`; }); document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`; });
-window.openChat=function(id,name){ currentChatId=id; document.getElementById('chatName').innerHTML=name+"<small>Online</small>"; document.getElementById('chatAvatar').innerText=name[0].toUpperCase(); document.getElementById('homePage').style.display='none'; document.getElementById('chatPage').style.display='flex'; let chatId=[myId,id].sort().join("_"); onValue(ref(db,'chats/'+chatId), snap=>{ let msgs=snap.val()?Object.values(snap.val()):[]; let html=""; msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}</div>` }); document.getElementById('msgs').innerHTML=html||`<div style="text-align:center;color:#888;padding:20px">Hi ${name}</div>`; document.getElementById('msgs').scrollTop=99999; }); }
+onValue(ref(db,'users'), snap=>{
+let users=snap.val()||{}; let h="";
+Object.keys(users).forEach(id=>{ if(id===myId) return; let u=users[id]; h+=`<div class="friend" onclick="openChat('${id}','${u.name}')"><div class="avatar">${u.name[0].toUpperCase()}</div><div><h3>${u.name}</h3><p>${u.about||''}</p></div></div>`; });
+document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`;
+});
+window.openChat=function(id,name){
+currentChatId=id;
+document.getElementById('chatName').innerHTML=name+"<small>Online</small>";
+document.getElementById('chatAvatar').innerText=name[0].toUpperCase();
+document.getElementById('homePage').style.display='none';
+document.getElementById('chatPage').style.display='flex';
+let chatId=[myId,id].sort().join("_");
+onValue(ref(db,'chats/'+chatId), snap=>{
+let msgs=snap.val()?Object.values(snap.val()):[]; let html="";
+msgs.forEach(m=>{ html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}</div>` });
+document.getElementById('msgs').innerHTML=html||`<div style="text-align:center;color:#888;padding:20px">Hi ${name}</div>`;
+document.getElementById('msgs').scrollTop=99999;
+});
+}
 window.closeChat=function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
-window.sendMsg=function(){ let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return; let chatId=[myId,currentChatId].sort().join("_"); push(ref(db,'chats/'+chatId),{sender:myId,text:t,time:Date.now()}); inp.value=""; }
+window.sendMsg=function(){
+let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return;
+let chatId=[myId,currentChatId].sort().join("_");
+push(ref(db,'chats/'+chatId),{sender:myId,text:t,time:Date.now()}); inp.value="";
+}
 </script>
 </body>
 </html>
