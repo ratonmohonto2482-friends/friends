@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+9<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -46,47 +46,14 @@
 .menuItem span:last-child{margin-left:auto;color:#888}
 .popup{position:fixed;bottom:70px;left:12px;background:#2a2a2a;border-radius:14px;padding:8px 0;z-index:50;display:none;min-width:220px}
 .popup div{padding:13px 16px;font-size:16px}
-.meTop{background:#1c1c1c;display:flex;align-items:center;gap:16px;padding:12px 16px}
-.meTop h2{margin:0;flex:1;font-size:22px}
-.meTop span{font-size:24px;cursor:pointer}
-.meProfile{display:flex;gap:14px;align-items:center;padding:18px 16px;background:#1c1c1c;cursor:pointer}
-.meProfile .bigPic{width:72px;height:72px;min-width:72px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;position:relative}
-.meProfile .bigPic b{position:absolute;bottom:0;right:0;background:#333;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #1c1c1c}
-.meProfile h3{margin:0;font-size:21px}
-.meProfile p{margin:5px 0 0;color:#888;font-size:14px;line-height:1.5}
-.phoneBox{margin:12px 16px;background:#242424;border-radius:14px;padding:16px}
-.phoneBox h3{margin:0;font-size:18px;line-height:1.4}
-.phoneBox p{color:#888;font-size:14px;line-height:1.5;margin:10px 0 14px}
-.phoneBox .btnRow{display:flex;gap:10px}
-.phoneBox button{flex:1;padding:12px;border:0;border-radius:12px;background:#005c8a;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
-.meList{background:#1c1c1c;margin-top:12px}
 </style>
 </head>
 <body>
 <div id="homePage">
-<div class="topbar"><div class="myAv" id="myAvTop" onclick="showTab('me')">S</div><div class="tab active" id="tab-chats" onclick="showTab('chats')">💬</div><div class="tab" id="tab-calls" onclick="showTab('calls')">📞</div><div class="tab" id="tab-contacts" onclick="showTab('contacts')">👤</div></div>
+<div class="topbar"><div class="myAv" id="myAvTop" onclick="location.href='home-2.html'">S</div><div class="tab active" id="tab-chats" onclick="showTab('chats')">💬</div><div class="tab" id="tab-calls" onclick="showTab('calls')">📞</div><div class="tab" id="tab-contacts" onclick="showTab('contacts')">👤</div></div>
 <div id="view-chats"><div class="storyRow" id="storyRow"><div class="story"><div class="sAv">📷<span class="plus">+</span></div><p>Story</p></div></div><div id="list"></div></div>
 <div id="view-calls" style="display:none"><div class="menuItem"><i>📞</i> Call History <span>›</span></div><div id="callList"></div></div>
 <div id="view-contacts" style="display:none"><div class="menuItem"><i>👤+</i> New Contacts <span>›</span></div><div class="menuItem"><i>👥</i> New Group <span>›</span></div><div style="padding:14px 16px;color:#888;display:flex;justify-content:space-between">Sort by status <span>≡</span></div><div id="contactList"></div></div>
-<div id="view-me" style="display:none">
-<div class="meTop"><span onclick="showTab('chats')">✕</span><h2>Me</h2><span>☀️</span><span>⊞</span></div>
-<div class="meProfile" onclick="location.href='home-2.html?page=profile'"><div class="bigPic" id="meBigAv">S<b>📷</b></div><div style="flex:1;min-width:0"><h3 id="meNameBig">Loading...</h3><p>Friends ID: <span id="meImoId">...</span><br>Phone: <span id="mePhone">Add Number</span> ✓<br><span id="meGmailBig" style="font-size:12px"></span></p></div><span style="color:#888;font-size:24px">›</span></div>
-<div class="phoneBox" id="phoneBox"><h3>Is your number still your phone number?</h3><p>If you no longer own this number, please update your phone number to ensure you have access to this account.</p><div class="btnRow"><button onclick="document.getElementById('phoneBox').style.display='none'">Ignore</button><button onclick="location.href='home-2.html?page=phone'">Update Number</button></div></div>
-<div class="meList">
-<div class="menuItem" onclick="location.href='home-2.html?page=profile'"><i>⇄</i> Switch Account <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=privacy'"><i>🛡️</i> Security & Privacy <span>Privacy Mode ›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=settings'"><i>⚙️</i> Settings <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=market'"><i>🏪</i> Marketplace <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=voice'"><i>🎙️</i> Friends Voice <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=premium'"><i>👑</i> Premium <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=files'"><i>📁</i> My Files <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=ibubble2'"><i>🫧</i> iBubble <span>›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=share'"><i>↗️</i> Share Friends <span>Share Friends ›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=help'"><i>💬</i> Help & Feedback <span>Get Friends for Free ›</span></div>
-<div class="menuItem" onclick="location.href='home-2.html?page=railway'"><i>🚆</i> Buy Railway Tickets <span>98% success ›</span></div>
-<div class="menuItem" onclick="logout()"><i>🚪</i> Logout <span>›</span></div>
-</div>
-</div>
 <div class="bottom"><b onclick="togglePopup()">+</b><div class="popup" id="popup"><div>👥 New Group</div><div>👤+ Add Friends</div><div>🔳 Scan QR code</div><div>☰ More</div></div><span class="search">🔍</span></div>
 </div>
 <div id="chatPage"><div class="chat-head"><button onclick="closeChat()">←</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name</h3><span class="cIcon">📞</span><span class="cIcon">📹</span><span class="cIcon">⋮</span></div><div id="msgs"></div><div class="quick"><span>💎</span><span>❤️</span><span>💋</span><span>🌹</span><span>oh</span><span>😭</span><span>😂</span></div><div class="inputBar"><span style="font-size:24px">😊</span><input id="msgInput" placeholder="Message"><span style="font-size:22px">🖼️</span><span style="font-size:22px">+</span><button class="sendBtn" onclick="sendMsg()">🎤</button></div></div>
@@ -99,11 +66,7 @@ const app = initializeApp(firebaseConfig); const db = getDatabase(app); const au
 let myId = localStorage.getItem("myId") || ""; let myName = localStorage.getItem("myName") || ""; let myGmail = localStorage.getItem("myGmail") || ""; let currentChatId = "";
 if(!myId){ window.location.href="index.html"; }
 document.getElementById('myAvTop').innerText = myName[0]?.toUpperCase()||"S";
-document.getElementById('meBigAv').innerText = myName[0]?.toUpperCase()||"S";
-document.getElementById('meNameBig').innerText = myName+" (You)";
-document.getElementById('meGmailBig').innerText = myGmail;
-document.getElementById('meImoId').innerText = myGmail.split('@')[0];
-window.showTab = function(tab){ ['chats','calls','contacts','me'].forEach(t=>{ document.getElementById('view-'+t).style.display = (t===tab?'block':'none'); }); document.getElementById('tab-chats').classList.toggle('active', tab==='chats'); document.getElementById('tab-calls').classList.toggle('active', tab==='calls'); document.getElementById('tab-contacts').classList.toggle('active', tab==='contacts'); }
+window.showTab = function(tab){ ['chats','calls','contacts'].forEach(t=>{ document.getElementById('view-'+t).style.display = (t===tab?'block':'none'); }); document.getElementById('tab-chats').classList.toggle('active', tab==='chats'); document.getElementById('tab-calls').classList.toggle('active', tab==='calls'); document.getElementById('tab-contacts').classList.toggle('active', tab==='contacts'); }
 window.togglePopup = function(){ let p=document.getElementById('popup'); p.style.display = p.style.display==='block'?'none':'block'; }
 window.logout=async function(){ await signOut(auth); localStorage.clear(); location.href="index.html"; }
 onValue(ref(db,'users'), snap=>{ let users=snap.val()||{}; let h=""; let c=""; let s=""; let call=""; Object.keys(users).forEach(id=>{ let u=users[id]; let isMe = id===myId; let avatar = `<div class="avatar">${u.name[0].toUpperCase()}</div>`; if(!isMe){ h+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>${u.about||'Hi there'}</p></div><div class="chatRight"><span>Yesterday</span><span class="callBtn">📞</span></div></div>`; } c+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}${isMe?' (You)':''}</h3><p>${isMe?'Message yourself':(u.about||'')}</p></div><div class="chatRight"><span class="callBtn">📞</span></div></div>`; s+=`<div class="story"><div class="sAv">${u.name[0].toUpperCase()}</div><p>${u.name.split(' ')[0]}</p></div>`; if(!isMe) call+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>Missed Video Call</p></div><div class="chatRight"><span>Wed</span><span class="callBtn">📞</span></div></div>`; }); document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`; document.getElementById('contactList').innerHTML=c; document.getElementById('callList').innerHTML=call; document.getElementById('storyRow').innerHTML=`<div class="story"><div class="sAv">📷<span class="plus">+</span></div><p>Story</p></div>`+s; });
