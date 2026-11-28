@@ -1,91 +1,78 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home-2 - Friends</title>
+<title>Me - Friends</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#0f0f0f;color:#fff}
-.top{background:#1c1c1c;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-.top button{background:none;border:0;color:#fff;font-size:26px}
-.top h3{margin:0;flex:1;font-size:22px}
-.sec{padding:18px 16px 8px;font-size:18px}
-.card{background:#1c1c1c;border-radius:18px;overflow:hidden;margin:0 12px}
-.menuItem{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid #2a2a2a;font-size:17px;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#121212;color:#fff}
+.top{background:#121212;padding:12px 16px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.top button{background:none;border:0;color:#fff;font-size:28px}
+.top h3{margin:0;flex:1;font-size:22px;font-weight:600}
+.top span{font-size:24px}
+.profile{display:flex;gap:14px;align-items:center;padding:18px 16px;background:#121212;cursor:pointer}
+.profile .pic{width:72px;height:72px;min-width:72px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;position:relative}
+.profile .pic b{position:absolute;bottom:2px;right:2px;background:#222;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.profile h3{margin:0;font-size:22px}
+.profile p{margin:6px 0 0;color:#888;font-size:14px;line-height:1.6}
+.card{background:#1c1c1c;margin:8px 0}
+.menuItem{display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid #2a2a2a;font-size:17px;cursor:pointer}
 .menuItem:last-child{border:0}
-.menuItem i{font-size:22px;width:30px;text-align:center}
+.menuItem i{font-size:23px;width:30px;text-align:center}
 .menuItem .t1{flex:1}
-.menuItem .t1 small{display:block;color:#888;font-size:13px;margin-top:3px;line-height:1.3}
 .menuItem .r{color:#888}
-.sw{width:52px;height:30px;border-radius:20px;background:#555;position:relative;flex-shrink:0;cursor:pointer}
-.sw.on{background:#0099ff}
-.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#222;border-radius:50%}
-.sw.on:after{left:25px;background:#000}
-.subInput{width:100%;padding:14px;border-radius:12px;border:0;background:#2a2a2a;color:#fff;margin-top:10px;outline:0}
-.subBtn{width:100%;padding:14px;border:0;border-radius:12px;background:#0099ff;color:#fff;font-weight:700;margin-top:12px;font-size:16px}
-.note{color:#888;font-size:14px;padding:10px 16px;line-height:1.5}
+.blue{color:#0099ff}.yellow{color:#ffcc00}.orange{color:#ff7a00}
 </style>
 </head>
 <body>
-<div id="mainPage">
-<div class="top"><button onclick="location.href='Home.html'">←</button><h3>Me</h3></div>
-<div style="padding:16px">
+<div class="top"><button onclick="location.href='Home.html'">✕</button><h3>Me</h3><span>☀️</span><span style="margin-left:14px">⊞</span></div>
+
+<div class="profile" onclick="location.href='profile.html'">
+<div class="pic" id="mainPic">S<b>📷</b></div>
+<div style="flex:1;min-width:0">
+<h3 id="mainName">Loading...</h3>
+<p>Friends ID: <span id="mainId">...</span><br>Phone: <span id="mainPhone">Add Number</span> ✓</p>
+</div>
+<span style="color:#888;font-size:24px">›</span>
+</div>
+
 <div class="card">
-<div class="menuItem" onclick="openPage('profile')"><i>👤</i><div class="t1">My Profile</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('privacy')"><i>🛡️</i><div class="t1">Security & Privacy</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('settings')"><i>⚙️</i><div class="t1">Settings</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('notif')"><i>🔔</i><div class="t1">Notifications</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('functions')"><i>⚙️</i><div class="t1">Functions</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('chatset')"><i>💬</i><div class="t1">Chats</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('storage')"><i>💾</i><div class="t1">Storage & Data</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('account_security')"><i>🔐</i><div class="t1">Account & Security</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('ibubble2')"><i>🫧</i><div class="t1">iBubble</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('market')"><i>🏪</i><div class="t1">Marketplace</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('voice')"><i>🎙️</i><div class="t1">Friends Voice</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('premium')"><i>👑</i><div class="t1">Premium</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('files')"><i>📁</i><div class="t1">My Files</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('share')"><i>↗️</i><div class="t1">Share Friends</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('help')"><i>💬</i><div class="t1">Help & Feedback</div><span class="r">›</span></div>
-<div class="menuItem" onclick="openPage('railway')"><i>🚆</i><div class="t1">Buy Railway Tickets</div><span class="r">98% ›</span></div>
-<div class="menuItem" onclick="openPage('phone')"><i>📱</i><div class="t1">Update Number</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='profile.html'"><i class="blue">⇄</i><div class="t1">Switch Account</div><span class="r">›</span></div>
 </div>
+
+<div class="card">
+<div class="menuItem" onclick="location.href='privacy.html'"><i class="blue">🛡️</i><div class="t1">Security & Privacy</div><span class="r">Privacy Mode ›</span></div>
+<div class="menuItem" onclick="location.href='settings.html'"><i class="blue">⚙️</i><div class="t1">Settings</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='notif.html'"><i class="yellow">🔔</i><div class="t1">Notifications</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='functions.html'"><i class="blue">⚙️</i><div class="t1">Functions</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='chatset.html'"><i class="blue">💬</i><div class="t1">Chats</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='storage.html'"><i>💾</i><div class="t1">Storage & Data</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='account_security.html'"><i class="yellow">🔐</i><div class="t1">Account & Security</div><span class="r">›</span></div>
 </div>
+
+<div class="card">
+<div class="menuItem" onclick="location.href='voice.html'"><i class="blue">🎙️</i><div class="t1">Friends Voice</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='premium.html'"><i class="yellow">👑</i><div class="t1">Premium</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='files.html'"><i class="yellow">📁</i><div class="t1">My Files</div><span class="r">›</span></div>
 </div>
-<div id="subPage" style="display:none;position:fixed;inset:0;background:#0f0f0f;z-index:50;flex-direction:column">
-<div class="top"><button onclick="closeSub()">←</button><h3 id="subTitle">Settings</h3></div>
-<div id="subBody" style="flex:1;overflow-y:auto;padding-bottom:30px"></div>
+
+<div class="card">
+<div class="menuItem" onclick="location.href='ibubble.html'"><i class="orange">🫧</i><div class="t1">iBubble</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='share.html'"><i class="blue">↗️</i><div class="t1">Share Friends</div><span class="r">Share Friends ›</span></div>
+<div class="menuItem" onclick="location.href='help.html'"><i class="blue">💬</i><div class="t1">Help & Feedback</div><span class="r">Get Friends for Free ›</span></div>
+<div class="menuItem" onclick="location.href='railway.html'"><i>🚆</i><div class="t1">Buy Railway Tickets</div><span class="r">98% success ›</span></div>
+<div class="menuItem" onclick="location.href='phone.html'"><i>📱</i><div class="t1">Update Number</div><span class="r">›</span></div>
+<div class="menuItem" onclick="location.href='market.html'"><i>🏪</i><div class="t1">Marketplace</div><span class="r">›</span></div>
 </div>
+
 <script>
 let myName=localStorage.getItem("myName")||"Sarthok";
 let myGmail=localStorage.getItem("myGmail")||"";
-function closeSub(){document.getElementById('subPage').style.display='none';}
-function sw(key,defOn){let v=localStorage.getItem(key);let on=v===null?defOn:v==='1';return `<div class="sw ${on?'on':''}" onclick="event.stopPropagation();let nv=localStorage.getItem('${key}')==='1'?'0':'1';if(localStorage.getItem('${key}')===null) nv=defOn?'0':'1';localStorage.setItem('${key}',nv);this.classList.toggle('on');"></div>`;}
-function row(icon,title,sub,right,click){return `<div class="menuItem" onclick="${click||''}"><i>${icon}</i><div class="t1">${title}${sub?`<small>${sub}</small>`:''}</div><span class="r">${right||'›'}</span></div>`;}
-function rowToggle(icon,title,sub,key,defOn){return `<div class="menuItem"><i>${icon}</i><div class="t1">${title}${sub?`<small>${sub}</small>`:''}</div>${sw(key,defOn)}</div>`;}
-function openDetail(key){let titles={call:'Call',lastseen:'Last Seen & Online Status',input:'Input Status',read:'Read receipts',profile:'Profile Privacy',group:'Group',voice:'Voice Messages',story:'Story',quality:'Media Upload Quality',ibmsg:'Message',groupmsg:'Group Messages',activity:"Friends' Activity",voiceclub:'VoiceClub',service:'Service Channel'};let opts=key==='quality'?['Standard','High','Original']:['Everybody','My Contacts','Nobody'];document.getElementById('subTitle').innerText=titles[key]||key;document.getElementById('subBody').innerHTML=`<div class="card" style="margin-top:16px">${opts.map(v=>`<div class="menuItem" onclick="localStorage.setItem('privacy_${key}','${v}');alert('${titles[key]}: ${v} ✅');openPage('privacy')"><div class="t1">${v}</div><span class="r">${(localStorage.getItem('privacy_'+key)||'Nobody')===v?'✓':''}</span></div>`).join('')}</div>`;}
-function openPage(type){
-let b=document.getElementById('subBody');let t=document.getElementById('subTitle');document.getElementById('subPage').style.display='flex';
-if(type==='profile'){t.innerText='My Profile';b.innerHTML=`<div style="text-align:center;padding:16px"><div style="width:90px;height:90px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin:10px auto">${myName[0].toUpperCase()}</div><h3>${myName}</h3><p style="color:#888">${myGmail}</p></div><div style="padding:0 16px"><input id="editName" class="subInput" value="${myName}"><input id="editPhone" class="subInput" placeholder="Phone" value="${localStorage.getItem('myPhone')||''}"><button class="subBtn" onclick="let n=document.getElementById('editName').value;let p=document.getElementById('editPhone').value;if(!n) return alert('Name দাও');localStorage.setItem('myName',n);localStorage.setItem('myPhone',p);myName=n;alert('Save হইছে ✅');closeSub()">Save Profile</button></div>`;}
-if(type==='settings'){t.innerText='Settings';b.innerHTML=`<div class="sec">Settings</div><div class="card">${row('🔐','Account & Security','','','openPage(\'account_security\')')}${row('🔔','Notifications','','','openPage(\'notif\')')}${row('💬','Chats','','','openPage(\'chatset\')')}${row('💾','Storage & Data','','','openPage(\'storage\')')}${row('🫧','iBubble','','','openPage(\'ibubble2\')')}${row('⚙️','Functions','','','openPage(\'functions\')')}${row('💬','Help & Feedback','','','openPage(\'help\')')}</div>`;}
-if(type==='privacy'){t.innerText='Security & Privacy';let pm=localStorage.getItem('privacyMode')==='1';let getP=(k,d)=>localStorage.getItem('privacy_'+k)||d;b.innerHTML=`<div style="background:linear-gradient(135deg,#1a6bb3,#0a3a6b);padding:20px;border-radius:18px;display:flex;gap:14px;align-items:center;margin:16px"><div style="width:60px;height:60px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px">🛡️</div><div><h3 style="margin:0">${pm?'Privacy Mode Enabled':'Privacy Mode Disabled'}</h3><button onclick="localStorage.setItem('privacyMode',localStorage.getItem('privacyMode')==='1'?'0':'1');openPage('privacy')" style="margin-top:8px;padding:7px 18px;border:0;border-radius:8px;background:#fff;font-weight:700">${pm?'View':'Enable'}</button></div></div><div class="sec">Features</div><div class="card">${row('💬','Chat & Call Privacy','','','alert(\'Chat Privacy: My Contacts ✅\')')}${row('👥','Invisible Friends','','','alert(\'Invisible Friends 👻\')')}${row('🏠','Family Guard','0','0 ›','alert(\'Family Guard: 0 জন\')')}${row('🔒','Passcode Lock','','','openPage(\'passcode\')')}${row('📱','Login Protection','On','On ›','alert(\'Login Protection ON ✅\')')}</div><div class="sec">Security</div><div class="card">${row('📱','Manage Devices','1','1 ›','alert(\'1 টা ডিভাইস 📱\')')}${row('🚫','Blocked List','','','openPage(\'blocked\')')}</div><div class="sec">Privacy</div><div class="card">${row('📞','Call',getP('call','My Contacts'),'','openDetail(\'call\')')}${row('👁️','Last Seen & Online Status',getP('lastseen','Nobody'),'','openDetail(\'lastseen\')')}${row('⌨️','Input Status',getP('input','Nobody'),'','openDetail(\'input\')')}${row('✓✓','Read receipts',getP('read','Nobody'),'','openDetail(\'read\')')}${row('👤','Profile Privacy','','','openDetail(\'profile\')')}${row('👥','Group',getP('group','Nobody'),'','openDetail(\'group\')')}${row('➕','Method for Adding Me','','','alert(\'Friends ID / Phone / QR\')')}${row('🎙️','Voice Messages',getP('voice','My Contacts'),'','openDetail(\'voice\')')}${row('📷','Story','','','openDetail(\'story\')')}</div>`;}
-if(type==='passcode'){t.innerText='Passcode Lock';b.innerHTML=`<div style="padding:16px"><input id="passInput" class="subInput" placeholder="4 সংখ্যা" maxlength="4" type="password"><button class="subBtn" onclick="let p=document.getElementById('passInput').value;if(p.length<4) return alert('4 সংখ্যা দাও');localStorage.setItem('passcode',p);alert('Passcode ON 🔒');openPage('privacy')">Set Passcode</button><button class="subBtn" style="background:#ff3b30" onclick="localStorage.removeItem('passcode');alert('Passcode OFF');openPage('privacy')">Remove Passcode</button></div>`;}
-if(type==='blocked'){t.innerText='Blocked List';let bl=JSON.parse(localStorage.getItem('blockedList')||'[]');b.innerHTML=bl.length?bl.map((n,i)=>`<div style="background:#1c1c1c;padding:16px;border-radius:12px;margin:12px;display:flex;justify-content:space-between">${n} <button onclick="let b2=JSON.parse(localStorage.getItem('blockedList')||'[]');b2.splice(${i},1);localStorage.setItem('blockedList',JSON.stringify(b2));openPage('blocked')" style="background:#ff3b30;border:0;color:#fff;border-radius:8px;padding:6px 12px">Unblock</button></div>`).join(''):`<p class="note" style="text-align:center">কেউ Block নাই</p>`;}
-if(type==='notif'){t.innerText='Notifications';b.innerHTML=`<div class="sec">Communication</div><div class="card">${row('📞','Calls','On','On ›','alert(\'Calls Notification: On\')')}${row('💬',"Friend's Messages",'On','On ›','alert(\'Messages: On\')')}${row('💬','Group Messages','Includes private and public groups','Off ›','openDetail(\'groupmsg\')')}</div><div class="sec">Function</div><div class="card">${row('👥',"Friends' Activity",'','Off ›','openDetail(\'activity\')')}${row('🎙️','VoiceClub','','Off ›','openDetail(\'voiceclub\')')}${row('📷','Story','','Off ›','openDetail(\'story\')')}${row('🔖','Service Channel','','Off ›','openDetail(\'service\')')}${rowToggle('📊','Trending','','notif_trending',false)}</div><div class="sec">In-app</div><div class="card">${rowToggle('🔔','In-app Notifications','','inapp_notif',false)}</div><p class="note">In-app notifications only apply to communication alerts. Default settings for function notifications are silent and vibration-free.</p><div class="sec">Other</div><div class="card">${rowToggle('👤','Other Accounts','Once turned off, you won\\'t receive notifications from other accounts on this device','other_acc',true)}</div>`;}
-if(type==='functions'){t.innerText='Functions';b.innerHTML=`<div class="sec">Tabs</div><div class="card">${rowToggle('📞','Show Calls','When enabled, a Calls tab will appear on your homepage','show_calls',false)}${rowToggle('🎙️','Show VoiceClub','','show_voiceclub',true)}</div><div class="sec">Planet</div><div class="card">${rowToggle('🌍','Planet','','planet',true)}</div><div class="sec">Chats</div><div class="card">${rowToggle('⏎','Press Enter to Send','','enter_send',false)}</div><p class="note">Enter key will send your message</p><div class="sec">Contacts</div><div class="card">${rowToggle('👥','People you may know','','people_know',true)}</div><p class="note">When opened, you will be recommended to others and others will be recommended to you.</p><div class="sec">Calls</div><div class="card">${row('🎵','Caller tune','','Default ›','alert(\'Caller tune: Default 🎵\')')}</div><p class="note">Contacts will hear this while calling you</p>`;}
-if(type==='chatset'){t.innerText='Chats';b.innerHTML=`<div class="sec">Display</div><div class="card">${row('🌙','Dark Mode','','System ›','alert(\'Dark Mode: System\')')}</div><div class="sec">Chat Settings</div><div class="card">${row('💾','Auto-Save after Receive','','›','alert(\'Auto-Save after Receive: ON\')')}${rowToggle('💾','Auto-Save after Send','Photo, Video','autosave',false)}</div><div class="sec">Chat Management</div><div class="card">${row('↔️','Transfer Data from Old Device','','›','alert(\'Transfer Data: Old → New ✅\')')}${row('☁️','Chat Backup','','›','alert(\'Chat Backup হইছে ✅\')')}${row('📄','Request Account Info','','›','alert(\'Account Info: '+myName+' - '+myGmail+'\')')}${row('🧹','Clear All Chat History','','›','if(confirm(\'Clear করবা?\'))alert(\'Clear হইছে ✅\')')}${row('🗑️','Delete All Chats','','›','if(confirm(\'Delete করবা?\'))alert(\'Delete হইছে\')')}</div>`;}
-if(type==='storage'){t.innerText='Storage & Data';b.innerHTML=`<div class="sec">Storage</div><div class="card">${row('◐','Manage Storage','','›','alert(\'Storage: Photos 80MB, Videos 30MB, Total 120MB\')')}</div><div class="sec">Data</div><div class="card">${row('📉','Low Data Mode','','Off ›','alert(\'Low Data Mode: Off\')')}${row('🎞️','Media Upload Quality','','Standard ›','openDetail(\'quality\')')}</div><div class="sec">Proxy</div><div class="card">${row('🛡️','Proxy Settings','','Off ›','alert(\'Proxy: Off\')')}</div>`;}
-if(type==='account_security'){t.innerText='Account & Security';b.innerHTML=`<div class="card" style="margin-top:16px">${row('🔒','Passcode Lock','','›','openPage(\'passcode\')')}${row('📱','Login Protection','','›','alert(\'Login Protection ON ✅\')')}${row('👤','Passkey','A simple, secure, and passwordless login method','›','alert(\'Passkey: Fingerprint / Face\')')}${row('@','Login Email','','›','alert(\'Login Email: '+myGmail+'\')')}</div><div class="card" style="margin-top:12px">${row('📝','Change Phone Number','','›','openPage(\'phone\')')}</div><div class="card" style="margin-top:12px">${row('🏠','Family Guard','','›','alert(\'Family Guard: 0 জন\')')}</div><div class="card" style="margin-top:12px">${row('↩️','Log Out','','›','if(confirm(\'Log Out করবা?\')){localStorage.clear();location.href=\'index.html\'}')}</div><div class="card" style="margin-top:12px">${row('🗑️','Delete Friends Account','','›','if(confirm(\'Delete করবা?\')){localStorage.clear();location.href=\'index.html\'}')}</div><p class="note">If your account has been inactive for 12 months, it will be automatically deleted. <span style="color:#0099ff" onclick="alert('Inactivity time: 12 months')">Set inactivity time</span></p>`;}
-if(type==='ibubble2'){t.innerText='iBubble';b.innerHTML=`<div style="text-align:center;padding:20px"><div style="background:linear-gradient(#4aa3ff,#1e90ff);border-radius:20px;padding:20px 10px;max-width:300px;margin:auto"><div style="font-size:32px;font-weight:700">20:56</div><div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap"><div style="width:50px;height:50px;border-radius:50%;background:#ff9d9d;display:flex;align-items:center;justify-content:center">👩</div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div><div style="width:50px;height:50px;border-radius:12px;background:#ffffff55"></div></div></div><p style="color:#888">Messages and online notifications will float on the screen as bubbles.</p></div><div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:4px 16px"><div style="padding:12px 0">iBubble</div>${sw('ibubble',true)}</div><div class="sec">Notifications</div><div class="card">${row('💬','Message','My Contacts','›','openDetail(\'ibmsg\')')}${row('🟢','Online Notification','Select now','›','alert(\'Online Notification: Select Friends\')')}</div><p style="text-align:center;color:#0099ff" onclick="openPage('share')">➤ Invite friends to enable iBubble</p>`;}
-if(type==='market'){t.innerText='Marketplace';b.innerHTML=`<div style="padding:16px"><input placeholder="Marketplace এ খুঁজো..." class="subInput"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div style="background:#1c1c1c;padding:14px;border-radius:12px">📱 iPhone 13<br><b>৳55,000</b><br><button onclick="alert('Seller: Rakib')" class="subBtn">Buy</button></div><div style="background:#1c1c1c;padding:14px;border-radius:12px">🚲 Cycle<br><b>৳8,500</b><br><button onclick="alert('Seller: Sarthok')" class="subBtn">Buy</button></div></div></div>`;}
-if(type==='voice'){t.innerText='Friends Voice';b.innerHTML=`<div style="text-align:center;padding:30px"><div style="font-size:70px">🎙️</div><h3>Voice Message</h3><button onclick="alert('Recording শুরু...')" class="subBtn" style="background:#ff3b30">● Record</button></div>`;}
-if(type==='premium'){t.innerText='Premium';b.innerHTML=`<div style="background:linear-gradient(135deg,#ff9d00,#ff3b30);padding:20px;border-radius:16px;text-align:center;margin:16px"><div style="font-size:50px">👑</div><h2>Friends Premium</h2><p>Ads নাই + Blue Tick + HD Call</p><h3>৳99 / মাস</h3><button onclick="alert('Premium নেওয়ার জন্য ধন্যবাদ! 🎉');closeSub()" style="padding:14px 30px;border:0;border-radius:30px;background:#fff;font-weight:800">Buy Premium</button></div>`;}
-if(type==='files'){t.innerText='My Files';b.innerHTML=`<div style="padding:16px"><div style="background:#1c1c1c;padding:16px;border-radius:12px">📁 Photos (12)</div><div style="background:#1c1c1c;padding:16px;border-radius:12px;margin-top:10px">🎵 Audios (5)</div><div style="background:#1c1c1c;padding:16px;border-radius:12px;margin-top:10px">📄 Documents (3)</div></div>`;}
-if(type==='share'){t.innerText='Share Friends';b.innerHTML=`<div style="text-align:center;padding:16px"><p>বন্ধুদের শেয়ার করো</p><div style="background:#2a2a2a;padding:14px;border-radius:12px">https://482-friends.github.io/</div><button onclick="navigator.clipboard.writeText('https://482-friends.github.io/');alert('Link Copy হইছে! ✅')" class="subBtn">Copy Link 📋</button></div>`;}
-if(type==='help'){t.innerText='Help & Feedback';b.innerHTML=`<div style="padding:16px"><textarea placeholder="সমস্যাটা লিখো..." style="width:100%;height:100px;padding:14px;border-radius:12px;border:0;background:#2a2a2a;color:#fff"></textarea><button onclick="alert('Feedback পাঠানো হইছে ❤️');closeSub()" class="subBtn">Send Feedback</button></div>`;}
-if(type==='railway'){t.innerText='Buy Railway Tickets';b.innerHTML=`<div style="padding:16px"><input id="fromSt" class="subInput" placeholder="From - Dhaka"><input id="toSt" class="subInput" placeholder="To - Chattogram"><button onclick="let f=document.getElementById('fromSt').value;let tt=document.getElementById('toSt').value;if(!f||!tt) return alert('From / To দাও');alert(f+' থেকে '+tt+' টিকেট খোঁজা হইতেছে... 98% 🚆')" class="subBtn">Search Train 🚆</button></div>`;}
-if(type==='phone'){t.innerText='Update Number';b.innerHTML=`<div style="padding:16px"><input id="newPhone" class="subInput" placeholder="01XXXXXXXXX" value="${localStorage.getItem('myPhone')||''}"><button onclick="let p=document.getElementById('newPhone').value;if(p.length<11) return alert('সঠিক নাম্বার দাও');localStorage.setItem('myPhone',p);alert('Save হইছে: '+p);closeSub()" class="subBtn">Update Number</button></div>`;}
-}
-window.addEventListener('load', ()=>{ let p = new URLSearchParams(location.search).get('page'); if(p) openPage(p); });
+document.getElementById('mainName').innerText=myName;
+document.getElementById('mainPic').childNodes[0].textContent=myName[0]?.toUpperCase()||"S";
+document.getElementById('mainId').innerText=myGmail.split('@')[0]||"sarthok";
+document.getElementById('mainPhone').innerText=localStorage.getItem('myPhone')||"Add Number";
 </script>
 </body>
 </html>
