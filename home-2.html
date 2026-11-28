@@ -54,7 +54,8 @@
 <div id="subPage" style="display:none;position:fixed;inset:0;background:#0f0f0f;z-index:50;flex-direction:column">
 <div class="top"><button onclick="closeSub()">←</button><h3 id="subTitle">Settings</h3></div>
 <div id="subBody" style="flex:1;overflow-y:auto;padding-bottom:30px"></div>
-</div><script>
+</div>
+<script>
 let myName=localStorage.getItem("myName")||"Sarthok";
 let myGmail=localStorage.getItem("myGmail")||"";
 function closeSub(){document.getElementById('subPage').style.display='none';}
@@ -84,10 +85,7 @@ if(type==='help'){t.innerText='Help & Feedback';b.innerHTML=`<div style="padding
 if(type==='railway'){t.innerText='Buy Railway Tickets';b.innerHTML=`<div style="padding:16px"><input id="fromSt" class="subInput" placeholder="From - Dhaka"><input id="toSt" class="subInput" placeholder="To - Chattogram"><button onclick="let f=document.getElementById('fromSt').value;let tt=document.getElementById('toSt').value;if(!f||!tt) return alert('From / To দাও');alert(f+' থেকে '+tt+' টিকেট খোঁজা হইতেছে... 98% 🚆')" class="subBtn">Search Train 🚆</button></div>`;}
 if(type==='phone'){t.innerText='Update Number';b.innerHTML=`<div style="padding:16px"><input id="newPhone" class="subInput" placeholder="01XXXXXXXXX" value="${localStorage.getItem('myPhone')||''}"><button onclick="let p=document.getElementById('newPhone').value;if(p.length<11) return alert('সঠিক নাম্বার দাও');localStorage.setItem('myPhone',p);alert('Save হইছে: '+p);closeSub()" class="subBtn">Update Number</button></div>`;}
 }
-window.addEventListener('load', ()=>{
-  let p = new URLSearchParams(location.search).get('page');
-  if(p) openPage(p);
-});
+window.addEventListener('load', ()=>{ let p = new URLSearchParams(location.search).get('page'); if(p) openPage(p); });
 </script>
 </body>
 </html>
