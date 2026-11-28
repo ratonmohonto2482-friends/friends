@@ -51,7 +51,6 @@
 </style>
 </head>
 <body>
-
 <div id="homePage">
   <div class="topbar">
     <div class="myAv" id="myAvTop" onclick="showTab('me')">S</div>
@@ -59,21 +58,17 @@
     <div class="tab" id="tab-calls" onclick="showTab('calls')">📞</div>
     <div class="tab" id="tab-contacts" onclick="showTab('contacts')">👤</div>
   </div>
-
   <div id="view-chats">
     <div class="storyRow" id="storyRow"><div class="story"><div class="sAv">📷<span class="plus">+</span></div><p>Story</p></div></div>
     <div id="list"></div>
   </div>
-
   <div id="view-calls" style="display:none"><div class="menuItem"><i>📞</i> Call History <span>›</span></div><div id="callList"></div></div>
-
   <div id="view-contacts" style="display:none">
     <div class="menuItem"><i>👤+</i> New Contacts <span>›</span></div>
     <div class="menuItem"><i>👥</i> New Group <span>›</span></div>
     <div style="padding:14px 16px;color:#888;display:flex;justify-content:space-between">Sort by status <span>≡</span></div>
     <div id="contactList"></div>
   </div>
-
   <div id="view-me" style="display:none">
     <div class="meHead"><div class="bigAv" id="meBigAv">S</div><div><h2 id="meNameBig" style="margin:0">Loading...</h2><p id="meGmailBig" style="margin:4px 0 0;color:#888;font-size:13px"></p></div></div>
     <div class="menuItem"><i>🔄</i> Switch Account <span>›</span></div>
@@ -84,21 +79,18 @@
     <div class="menuItem"><i>📁</i> My Files <span>›</span></div>
     <div class="menuItem" onclick="logout()"><i>🚪</i> Logout <span>›</span></div>
   </div>
-
   <div class="bottom"><b onclick="togglePopup()">+</b><div class="popup" id="popup"><div>👥 New Group</div><div>👤+ Add Friends</div><div>🔳 Scan QR code</div><div>☰ More</div></div><span class="search">🔍</span></div>
 </div>
-
 <div id="chatPage">
   <div class="chat-head"><button onclick="closeChat()">←</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name</h3><span class="cIcon">📞</span><span class="cIcon">📹</span><span class="cIcon">⋮</span></div>
   <div id="msgs"></div>
   <div class="quick"><span>💎</span><span>❤️</span><span>💋</span><span>🌹</span><span>oh</span><span>😭</span><span>😂</span></div>
   <div class="inputBar"><span style="font-size:24px">😊</span><input id="msgInput" placeholder="Message"><span style="font-size:22px">🖼️</span><span style="font-size:22px">+</span><button class="sendBtn" onclick="sendMsg()">🎤</button></div>
 </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
 const app = initializeApp(firebaseConfig); const db = getDatabase(app); const auth = getAuth(app);
 let myId = localStorage.getItem("myId") || ""; let myName = localStorage.getItem("myName") || ""; let myGmail = localStorage.getItem("myGmail") || ""; let currentChatId = "";
