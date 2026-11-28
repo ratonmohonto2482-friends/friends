@@ -26,7 +26,6 @@
 #profilePage h2{color:#00a884;margin:0}
 #profilePage input,#profilePage textarea{border:1px solid #ddd;background:#f8f8f8}
 #profilePage button{background:#00a884;color:#fff}
-
 /* --- WELCOME PAGE - FULL SCREEN, KONO FAKA NAI --- */
 #welcomePage{position:fixed;inset:0;background:#000;z-index:200;display:flex;flex-direction:column;overflow:hidden}
 #welcomePage img{width:100%;height:100%;object-fit:fill;position:absolute;inset:0;display:block}
@@ -36,7 +35,6 @@
 </style>
 </head>
 <body>
-
 <!-- WELCOME / SPLASH SCREEN -->
 <div id="welcomePage">
   <img src="welcome.jpg">
@@ -45,13 +43,11 @@
     <p><small>Sarthok Mohonto Raton</small></p>
   </div>
 </div>
-
 <div id="login" class="page" style="display:none">
   <h1 style="font-size:38px;margin:0">Friends 💬</h1><p>Gmail দিয়া ঢুকো</p>
   <button onclick="loginGmail()">🔴 G Gmail দিয়া ঢুকো</button>
   <p id="loginMsg" style="font-size:13px;background:rgba(0,0,0,.2);padding:8px;border-radius:8px;min-height:20px"></p>
 </div>
-
 <div id="profilePage" class="page">
   <h2>Profile তৈরি করো ✨</h2>
   <input id="pName" placeholder="তোমার Name">
@@ -59,24 +55,20 @@
   <input id="pGmail" placeholder="Gmail" readonly style="opacity:.7">
   <button onclick="saveProfile()">Profile Save কইরা ঢুকো ➤</button>
 </div>
-
 <div id="homePage">
   <div class="header"><h1>Friends</h1><span id="meLabel">👤</span></div>
   <div id="list"></div>
   <div class="bottom"><div><i>💬</i>Chats</div><div onclick="logout()"><i>🚪</i>Logout</div></div>
 </div>
-
 <div id="chatPage">
   <div class="chat-head"><button onclick="closeChat()">⬅</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name<small>Online</small></h3></div>
   <div id="msgs"></div>
   <div class="inputBar"><input id="msgInput" placeholder="Type a message..."><button class="sendBtn" onclick="sendMsg()">➤</button></div>
 </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o",
   authDomain: "friends-fba25.firebaseapp.com",
@@ -86,30 +78,26 @@ const firebaseConfig = {
   messagingSenderId: "242996060062",
   appId: "1:242996060062:web:28c9eb95c21dd1acc7408f"
 };
-
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
-
 let myId = localStorage.getItem("myId") || "";
 let myName = localStorage.getItem("myName") || "";
 let myGmail = localStorage.getItem("myGmail") || "";
 let currentChatId = "";
 let alreadyHandled = false;
-
 function keyFromGmail(g){ return g.toLowerCase().replace(/[^a-z0-9]/g,"_"); }
 function showMsg(t){ document.getElementById('loginMsg').innerText = t; }
-
 window.goLogin = function(){
   document.getElementById('welcomePage').style.display='none';
   if(myId && myName){
-    document.getElementById('login').style.display='none';
+    // *** ADD KORA - Home.html e jabe ***
+    window.location.href = "Home.html";
   } else {
     document.getElementById('login').style.display='flex';
   }
 }
-
 async function handleUser(user){
   if(!user || alreadyHandled) return;
   alreadyHandled = true;
@@ -124,10 +112,8 @@ async function handleUser(user){
       let p=snap.val();
       myName=p.name;
       localStorage.setItem("myName",myName);
-      document.getElementById('welcomePage').style.display='none';
-      document.getElementById('login').style.display='none';
-      document.getElementById('profilePage').style.display='none';
-      document.getElementById('meLabel').innerText="Hi, "+myName;
+      // *** ADD KORA - Home.html e jabe ***
+      window.location.href = "Home.html";
     } else {
       document.getElementById('welcomePage').style.display='none';
       document.getElementById('login').style.display='none';
@@ -137,15 +123,12 @@ async function handleUser(user){
     }
   }catch(e){ showMsg("ERROR: "+e.message); alreadyHandled=false; }
 }
-
 onAuthStateChanged(auth, u=>{ if(u) handleUser(u); });
-
 window.loginGmail=async function(){
   showMsg("Gmail পেজ খুলতেছে...");
   try{ let result = await signInWithPopup(auth, provider); handleUser(result.user); }
   catch(e){ showMsg("Login Error: "+e.message); }
 }
-
 window.saveProfile=async function(){
   let name=document.getElementById('pName').value.trim();
   let about=document.getElementById('pAbout').value.trim();
@@ -156,14 +139,11 @@ window.saveProfile=async function(){
     myName=name;
     localStorage.setItem("myName",name);
     await set(ref(db,'users/'+myId),{name:name,about:about,gmail:gmail,id:myId,created:Date.now()});
-    document.getElementById('profilePage').style.display='none';
-    document.getElementById('meLabel').innerText="Hi, "+name;
-    alert("Welcome "+name);
+    // *** ADD KORA - Home.html e jabe ***
+    window.location.href = "Home.html";
   }catch(e){ alert("Save Error: "+e.message); }
 }
-
 window.logout=async function(){ await signOut(auth); localStorage.clear(); location.reload(); }
-
 onValue(ref(db,'users'), snap=>{
   let users=snap.val()||{};
   let h="";
@@ -174,7 +154,6 @@ onValue(ref(db,'users'), snap=>{
   });
   document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`;
 });
-
 window.openChat=function(id,name){
   currentChatId=id;
   document.getElementById('chatName').innerHTML=name+"<small>Online</small>";
@@ -190,12 +169,10 @@ window.openChat=function(id,name){
     document.getElementById('msgs').scrollTop=99999;
   });
 }
-
 window.closeChat=function(){
   document.getElementById('chatPage').style.display='none';
   document.getElementById('homePage').style.display='block';
 }
-
 window.sendMsg=function(){
   let inp=document.getElementById('msgInput');
   let t=inp.value.trim();
