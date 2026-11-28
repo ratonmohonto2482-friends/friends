@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Profile - Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#000;color:#fff}
+.top{padding:16px;display:flex;align-items:center;gap:16px}
+.top button{background:none;border:0;color:#fff;font-size:30px}
+.top h3{margin:0;font-size:26px;font-weight:600}
+.card{background:#1a1a1a;margin:14px 16px;border-radius:20px;padding:6px 16px}
+.row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.row:last-child{border:0}
+.row i{font-size:26px;width:34px;text-align:center;color:#ccc}
+.row .t1{flex:1;font-size:20px}
+.row .r{color:#888;font-size:18px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px}
+.row .thumb.big{width:56px;height:56px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="top"><button onclick="location.href='home-2.html'">←</button><h3>Edit Profile</h3></div>
+
+<div class="card">
+<div class="row" onclick="document.getElementById('filePic').click()"><i>👤</i><div class="t1">Avatar</div><div class="thumb big" id="avatarThumb">S</div><span class="r">›</span></div>
+<input type="file" id="filePic" accept="image/*" style="display:none">
+<div class="row" onclick="editName()"><i>🪪</i><div class="t1">Username</div><span class="r" id="userNameTxt">সার্থক ›</span></div>
+<div class="row" onclick="editId()"><i>🆔</i><div class="t1">Friends ID</div><span class="r" id="friendsIdTxt">sarthokmoh... ›</span></div>
+</div>
+
+<div class="card">
+<div class="row" onclick="document.getElementById('fileBg').click()"><i>👕</i><div class="t1">Background</div><div class="thumb" id="bgThumb">🖼️</div><span class="r">›</span></div>
+<input type="file" id="fileBg" accept="image/*" style="display:none">
+<div class="row" onclick="alert('Music Widget 🎵')"><i>🎵</i><div class="t1">Music Widget</div><span class="r">›</span></div>
+</div>
+
+<div class="card">
+<div class="row" onclick="location.href='privacy.html'"><i>🔒</i><div class="t1">Privacy Setting</div><span class="r">›</span></div>
+</div>
+
+<script>
+let myName=localStorage.getItem("myName")||"সার্থক";
+let myGmail=localStorage.getItem("myGmail")||"sarthokmohontoraton";
+let fid=myGmail.split('@')[0]||"sarthokmohontoraton";
+document.getElementById('userNameTxt').innerText=myName+" ›";
+document.getElementById('friendsIdTxt').innerText=fid.slice(0,10)+"... ›";
+document.getElementById('avatarThumb').innerText=myName[0]?.toUpperCase()||"S";
+let savedPic=localStorage.getItem('myPic');
+if(savedPic){document.getElementById('avatarThumb').innerHTML=`<img src="${savedPic}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;}
+let savedBg=localStorage.getItem('myBg');
+if(savedBg){document.getElementById('bgThumb').innerHTML=`<img src="${savedBg}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`;}
+function editName(){let n=prompt("Username দাও:",myName);if(n){localStorage.setItem("myName",n);myName=n;document.getElementById('userNameTxt').innerText=n+" ›";alert("Save হইছে ✅");}}
+function editId(){alert("Friends ID: "+fid+" - এইটা Change করা যাইবো না");}
+document.getElementById('filePic').onchange=function(e){let r=new FileReader();r.onload=function(){localStorage.setItem('myPic',r.result);document.getElementById('avatarThumb').innerHTML=`<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;};r.readAsDataURL(e.target.files[0]);};
+document.getElementById('fileBg').onchange=function(e){let r=new FileReader();r.onload=function(){localStorage.setItem('myBg',r.result);document.getElementById('bgThumb').innerHTML=`<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`;};r.readAsDataURL(e.target.files[0]);};
+</script>
+</body>
+</html>
