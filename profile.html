@@ -17,6 +17,7 @@
 .row .r{color:#888;font-size:18px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px}
 .row .thumb.big{width:56px;height:56px;border-radius:10px}
+.logout{margin:20px 16px;background:#ff3b30;color:#fff;text-align:center;padding:16px;border-radius:20px;font-size:20px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -35,64 +36,29 @@
 <div class="card">
 <div class="row" onclick="location.href='privacy.html'"><i>🔒</i><div class="t1">Privacy Setting</div><span class="r">›</span></div>
 </div>
+<div class="logout" onclick="doLogout()">Log Out</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const auth = getAuth(app);
 let myId = localStorage.getItem("myId") || "";
-let myName = localStorage.getItem("myName") || "সার্থক";
+let myName = localStorage.getItem("myName") || "SMR";
 let myGmail = localStorage.getItem("myGmail") || "";
-let fid = myGmail.split('@')[0] || "sarthokmohontoraton";
-
+let fid = myGmail.split('@')[0] || "almohammedbinjannat";
 if(!myId){ location.href="index.html"; }
-
-// Firebase থেকে লাইভ নাম / ছবি আনবো
-onValue(ref(db,'users/'+myId), snap=>{
-  let u = snap.val();
-  if(u){
-    if(u.name) myName = u.name;
-    localStorage.setItem("myName", myName);
-    document.getElementById('userNameTxt').innerText = myName+" ›";
-    document.getElementById('avatarThumb').innerText = myName[0]?.toUpperCase()||"S";
-    if(u.pic){ document.getElementById('avatarThumb').innerHTML = `<img src="${u.pic}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`; }
-    if(u.bg){ document.getElementById('bgThumb').innerHTML = `<img src="${u.bg}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`; }
-  }
-});
-document.getElementById('userNameTxt').innerText = myName+" ›";
-document.getElementById('friendsIdTxt').innerText = fid.slice(0,10)+"... ›";
-document.getElementById('avatarThumb').innerText = myName[0]?.toUpperCase()||"S";
-
-window.editName = async function(){
-  let n = prompt("Username দাও:", myName);
-  if(!n) return;
-  // Firebase + localStorage ২ জায়গায় Save
-  await update(ref(db,'users/'+myId), { name: n });
-  localStorage.setItem("myName", n);
-  alert("Save হইছে ✅ - সব ফোনে চেঞ্জ হইয়া যাইবো");
-};
-window.editId = function(){ alert("Friends ID: "+fid+" - এইটা Change করা যাইবো না"); };
-
-document.getElementById('filePic').onchange = function(e){
-  let r = new FileReader();
-  r.onload = async function(){
-    await update(ref(db,'users/'+myId), { pic: r.result });
-    localStorage.setItem('myPic', r.result);
-    document.getElementById('avatarThumb').innerHTML = `<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;
-  };
-  r.readAsDataURL(e.target.files[0]);
-};
-document.getElementById('fileBg').onchange = function(e){
-  let r = new FileReader();
-  r.onload = async function(){
-    await update(ref(db,'users/'+myId), { bg: r.result });
-    localStorage.setItem('myBg', r.result);
-    document.getElementById('bgThumb').innerHTML = `<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`;
-  };
-  r.readAsDataURL(e.target.files[0]);
-};
+onValue(ref(db,'users/'+myId), snap=>{ let u=snap.val(); if(u){ if(u.name) myName=u.name; localStorage.setItem("myName",myName); document.getElementById('userNameTxt').innerText=myName+" ›"; document.getElementById('avatarThumb').innerText=myName[0]?.toUpperCase()||"S"; if(u.pic){document.getElementById('avatarThumb').innerHTML=`<img src="${u.pic}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;} if(u.bg){document.getElementById('bgThumb').innerHTML=`<img src="${u.bg}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`;} }});
+document.getElementById('userNameTxt').innerText=myName+" ›";
+document.getElementById('friendsIdTxt').innerText=fid.slice(0,10)+"... ›";
+window.editName=async function(){ let n=prompt("Username দাও:",myName); if(!n) return; await update(ref(db,'users/'+myId),{name:n}); localStorage.setItem("myName",n); alert("Save হইছে ✅"); };
+window.editId=function(){ alert("Friends ID: "+fid); };
+window.doLogout=async function(){ if(!confirm("Log Out করবা ভাই?")) return; try{await signOut(auth);}catch(e){} localStorage.clear(); location.href="index.html"; };
+document.getElementById('filePic').onchange=function(e){ let r=new FileReader(); r.onload=async function(){ await update(ref(db,'users/'+myId),{pic:r.result}); localStorage.setItem('myPic',r.result); document.getElementById('avatarThumb').innerHTML=`<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`; }; r.readAsDataURL(e.target.files[0]); };
+document.getElementById('fileBg').onchange=function(e){ let r=new FileReader(); r.onload=async function(){ await update(ref(db,'users/'+myId),{bg:r.result}); document.getElementById('bgThumb').innerHTML=`<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`; }; r.readAsDataURL(e.target.files[0]); };
 </script>
 </body>
 </html>
