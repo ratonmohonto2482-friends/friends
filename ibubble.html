@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iBubble - Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#1c1c1c;color:#fff}
+.top{padding:16px;display:flex;align-items:center;gap:16px}
+.top button{background:none;border:0;color:#fff;font-size:32px;cursor:pointer}
+.top h3{margin:0;font-size:28px;font-weight:600}
+.demo{text-align:center;padding:10px 20px 0}
+.phone{width:220px;height:300px;background:linear-gradient(#3a8bff,#7ec8ff);border:8px solid #fff;border-radius:28px;margin:0 auto;overflow:hidden;position:relative;padding:14px 10px}
+.phone .time{font-size:34px;text-align:center;font-weight:600;margin-top:10px}
+.msgRow{display:flex;gap:6px;align-items:center;margin-top:30px}
+.msgRow img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.bubble{background:#fff;color:#000;padding:8px 14px;border-radius:14px;font-size:16px;max-width:110px}
+.box{width:52px;height:38px;background:#9ecbff;border-radius:8px;flex-shrink:0}
+.boxes{display:flex;gap:8px;margin-top:14px}
+.boxes .box{flex:1;height:38px}
+.desc{text-align:center;color:#888;font-size:20px;line-height:1.5;padding:24px 30px}
+.row{display:flex;align-items:center;gap:16px;padding:20px 16px;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.row .t1{flex:1;min-width:0}
+.row .t1 b{font-size:22px;font-weight:500;display:block}
+.row .t1 small{color:#888;font-size:18px;display:block;margin-top:4px}
+.row .r{color:#888;font-size:24px}
+.sec{padding:14px 16px;color:#888;font-size:20px}
+.switch{width:72px;height:38px;background:#0099ff;border-radius:20px;position:relative;flex-shrink:0;cursor:pointer}
+.switch:after{content:'';position:absolute;top:3px;right:3px;width:32px;height:32px;background:#222;border-radius:50%}
+.switch.off{background:#333}
+.switch.off:after{left:3px;right:auto;background:#888}
+.invite{text-align:center;padding:28px;color:#0099ff;font-size:20px;cursor:pointer}
+.card{background:#222;margin:0 16px;border-radius:16px}
+.opt{padding:20px 16px;border-bottom:1px solid #333;display:flex;align-items:center;gap:12px;cursor:pointer}
+.opt:last-child{border:0}
+.opt b{font-size:20px;flex:1}
+.opt .tick{color:#0099ff;font-size:26px}
+.btn{margin:20px 16px;background:#0099ff;color:#fff;border:0;width:calc(100% - 32px);padding:16px;border-radius:14px;font-size:20px;cursor:pointer}
+.bubbleFloat{position:fixed;bottom:20px;right:16px;width:76px;height:76px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer}
+.bubbleFloat span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. MAIN iBUBBLE ===== -->
+<div id="viewMain">
+<div class="top"><button onclick="location.href='home-2.html'">←</button><h3>iBubble</h3></div>
+<div class="demo">
+<div class="phone">
+<div class="time">20:56</div>
+<div class="msgRow"><img src="https://i.pravatar.cc/100?img=47"><div class="bubble">👋Hello</div><div class="box"></div></div>
+<div class="boxes"><div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div></div>
+</div>
+</div>
+<div class="desc">Messages and online notifications will float on the screen as bubbles.</div>
+<div class="row"><div class="t1"><b style="font-size:24px">iBubble</b></div><div class="switch" id="swMain" onclick="toggleMain(this)"></div></div>
+<div class="sec">Notifications</div>
+<div class="row" onclick="showPage('viewMsg')"><div class="t1"><b>Message</b><small>My Contacts</small></div><span class="r">›</span></div>
+<div class="row" onclick="showPage('viewOnline')"><div class="t1"><b>Online Notification</b><small id="onlineTxt">Select now</small></div><span class="r">›</span></div>
+<div class="invite" onclick="alert('Invite Link Copied ✅')">➡️ &nbsp; Invite friends to enable iBubble</div>
+</div>
+
+<!-- ===== 2. MESSAGE ===== -->
+<div id="viewMsg" style="display:none">
+<div class="top"><button onclick="showPage('viewMain')">←</button><h3>Message</h3></div>
+<div class="card">
+<div class="opt" onclick="setMsg(this,'My Contacts')"><b>My Contacts</b><span class="tick" id="tick1">✓</span></div>
+<div class="opt" onclick="setMsg(this,'All Friends')"><b>All Friends</b><span class="tick"></span></div>
+<div class="opt" onclick="setMsg(this,'Nobody')"><b>Nobody</b><span class="tick"></span></div>
+</div>
+<button class="btn" onclick="showPage('viewMain')">✓ Confirm</button>
+</div>
+
+<!-- ===== 3. ONLINE NOTIFICATION ===== -->
+<div id="viewOnline" style="display:none">
+<div class="top"><button onclick="showPage('viewMain')">←</button><h3>Online Notification</h3></div>
+<div class="card">
+<div class="opt" onclick="setOnline(this,'All Friends')"><b>All Friends</b><span class="tick"></span></div>
+<div class="opt" onclick="setOnline(this,'My Contacts')"><b>My Contacts</b><span class="tick"></span></div>
+<div class="opt" onclick="setOnline(this,'Off')"><b>Off</b><span class="tick"></span></div>
+</div>
+<button class="btn" onclick="showPage('viewMain')">✓ Confirm</button>
+</div>
+
+<div class="bubbleFloat" id="floatBtn" onclick="alert('iBubble Active ✅')"><span>🫧</span></div>
+
+<script>
+function showPage(id){
+['viewMain','viewMsg','viewOnline'].forEach(v=>document.getElementById(v).style.display='none');
+document.getElementById(id).style.display='block'; window.scrollTo(0,0);
+}
+function toggleMain(el){
+el.classList.toggle('off');
+let on = !el.classList.contains('off');
+localStorage.setItem('ibubble', on?'1':'0');
+document.getElementById('floatBtn').style.display = on?'flex':'none';
+}
+function setMsg(el,txt){
+document.querySelectorAll('#viewMsg .tick').forEach(t=>t.innerText='');
+el.querySelector('.tick').innerText='✓';
+localStorage.setItem('ibubble_msg',txt);
+}
+function setOnline(el,txt){
+document.querySelectorAll('#viewOnline .tick').forEach(t=>t.innerText='');
+el.querySelector('.tick').innerText='✓';
+document.getElementById('onlineTxt').innerText = txt;
+localStorage.setItem('ibubble_online',txt);
+}
+if(localStorage.getItem('ibubble')=='0'){ document.getElementById('swMain').classList.add('off'); document.getElementById('floatBtn').style.display='none'; }
+if(localStorage.getItem('ibubble_online')) document.getElementById('onlineTxt').innerText = localStorage.getItem('ibubble_online');
+</script>
+</body>
+</html>
