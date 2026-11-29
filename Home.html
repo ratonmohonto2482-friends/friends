@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home - 【entity-Friends¦canonical_name=Friends】</title>
+<title>Home - Friends</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#121212;color:#fff;padding-bottom:70px}
 .topbar{background:#1c1c1c;padding:12px 16px 0;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:10}
@@ -38,9 +38,9 @@
 .msg small{display:block;font-size:11px;opacity:.6;margin-top:4px;text-align:right}
 .quick{display:flex;gap:8px;overflow-x:auto;padding:8px 10px}
 .quick span{background:#2a2a2a;padding:8px 14px;border-radius:20px;font-size:20px;white-space:nowrap}
-.inputBar{background:#1c1c1c;padding:10px;display:flex;gap:10px;align-items:center}
-.inputBar input{flex:1;padding:13px 16px;border-radius:25px;border:0;background:#2a2a2a;color:#fff;outline:0;font-size:15px}
-.sendBtn{background:#0099ff;color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:22px}
+.inputBar{background:#1c1c1c;padding:10px;display:flex;gap:8px;align-items:center}
+.inputBar input{flex:1;min-width:0;padding:13px 16px;border-radius:25px;border:0;background:#2a2a2a;color:#fff;outline:0;font-size:15px}
+.sendBtn{background:#0099ff;color:#fff;border:0;width:48px;height:48px;min-width:48px;border-radius:50%;font-size:22px;flex-shrink:0}
 .menuItem{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid #2a2a2a;font-size:17px;cursor:pointer}
 .menuItem i{font-size:22px;width:30px;text-align:center}
 .menuItem span:last-child{margin-left:auto;color:#888}
@@ -56,7 +56,7 @@
 <div id="view-contacts" style="display:none"><div class="menuItem"><i>👤+</i> New Contacts <span>›</span></div><div class="menuItem"><i>👥</i> New Group <span>›</span></div><div style="padding:14px 16px;color:#888;display:flex;justify-content:space-between">Sort by status <span>≡</span></div><div id="contactList"></div></div>
 <div class="bottom"><b onclick="togglePopup()">+</b><div class="popup" id="popup"><div>👥 New Group</div><div>👤+ Add Friends</div><div>🔳 Scan QR code</div><div>☰ More</div></div><span class="search">🔍</span></div>
 </div>
-<div id="chatPage"><div class="chat-head"><button onclick="closeChat()">←</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name</h3><span class="cIcon">📞</span><span class="cIcon">📹</span><span class="cIcon">⋮</span></div><div id="msgs"></div><div class="quick"><span>💎</span><span>❤️</span><span>💋</span><span>🌹</span><span>oh</span><span>😭</span><span>😂</span></div><div class="inputBar"><span style="font-size:24px">😊</span><input id="msgInput" placeholder="Message"><span style="font-size:22px">🖼️</span><span style="font-size:22px">+</span><button class="sendBtn" onclick="sendMsg()">🎤</button></div></div>
+<div id="chatPage"><div class="chat-head"><button onclick="closeChat()">←</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name</h3><span class="cIcon">📞</span><span class="cIcon">📹</span><span class="cIcon">⋮</span></div><div id="msgs"></div><div class="quick"><span onclick="sendQuick('❤️')">❤️</span><span onclick="sendQuick('😂')">😂</span><span onclick="sendQuick('😭')">😭</span><span onclick="sendQuick('🌹')">🌹</span><span onclick="sendQuick('💋')">💋</span><span onclick="sendQuick('💎')">💎</span><span onclick="sendQuick('oh')">oh</span></div><div class="inputBar"><span style="font-size:24px">😊</span><input id="msgInput" placeholder="Message" oninput="checkInput()"><button class="sendBtn" id="sendBtn" onclick="sendMsg()">🎤</button></div></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
@@ -74,10 +74,12 @@ document.getElementById('myAvTop').innerText = myName[0]?.toUpperCase()||"S";
 window.showTab = function(tab){ ['chats','calls','contacts'].forEach(t=>{ document.getElementById('view-'+t).style.display = (t===tab?'block':'none'); }); document.getElementById('tab-chats').classList.toggle('active', tab==='chats'); document.getElementById('tab-calls').classList.toggle('active', tab==='calls'); document.getElementById('tab-contacts').classList.toggle('active', tab==='contacts'); }
 window.togglePopup = function(){ let p=document.getElementById('popup'); p.style.display = p.style.display==='block'?'none':'block'; }
 window.logout=async function(){ await signOut(auth); localStorage.clear(); location.href="index.html"; }
+window.checkInput = function(){ let v=document.getElementById('msgInput').value.trim(); document.getElementById('sendBtn').innerText = v ? "➤" : "🎤"; }
+window.sendQuick = function(t){ document.getElementById('msgInput').value=t; checkInput(); sendMsg(); }
 onValue(ref(db,'users'), snap=>{ let users=snap.val()||{}; let h=""; let c=""; let s=""; let call=""; Object.keys(users).forEach(id=>{ let u=users[id]; let isMe = id===myId; let avatar = `<div class="avatar">${u.name[0].toUpperCase()}</div>`; if(!isMe){ h+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>${u.about||'Hi there'}</p></div><div class="chatRight"><span>Yesterday</span><span class="callBtn">📞</span></div></div>`; } c+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}${isMe?' (You)':''}</h3><p>${isMe?'Message yourself':(u.about||'')}</p></div><div class="chatRight"><span class="callBtn">📞</span></div></div>`; s+=`<div class="story"><div class="sAv">${u.name[0].toUpperCase()}</div><p>${u.name.split(' ')[0]}</p></div>`; if(!isMe) call+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>Missed Video Call</p></div><div class="chatRight"><span>Wed</span><span class="callBtn">📞</span></div></div>`; }); document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`; document.getElementById('contactList').innerHTML=c; document.getElementById('callList').innerHTML=call; document.getElementById('storyRow').innerHTML=`<div class="story"><div class="sAv">📷<span class="plus">+</span></div><p>Story</p></div>`+s; });
 window.openChat=function(id,name){ currentChatId=id; document.getElementById('chatName').innerText=name; document.getElementById('chatAvatar').innerText=name[0].toUpperCase(); document.getElementById('homePage').style.display='none'; document.getElementById('chatPage').style.display='flex'; let chatId=[myId,id].sort().join("_"); onValue(ref(db,'chats/'+chatId), snap=>{ let msgs=snap.val()?Object.values(snap.val()):[]; let html=""; msgs.forEach(m=>{ let time=new Date(m.time||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}<small>${time} ✓✓</small></div>` }); document.getElementById('msgs').innerHTML=html||`<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`; document.getElementById('msgs').scrollTop=99999; }); }
 window.closeChat=function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
-window.sendMsg=function(){ let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return; let chatId=[myId,currentChatId].sort().join("_"); push(ref(db,'chats/'+chatId),{sender:myId,text:t,time:Date.now()}); inp.value=""; }
+window.sendMsg=function(){ let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return; let chatId=[myId,currentChatId].sort().join("_"); push(ref(db,'chats/'+chatId),{sender:myId,text:t,time:Date.now()}); inp.value=""; checkInput(); }
 </script>
 </body>
 </html>
