@@ -42,43 +42,21 @@
 .callBtns{position:absolute;bottom:40px;display:flex;gap:18px}
 .callBtns button{width:62px;height:62px;border-radius:50%;border:0;font-size:26px;color:#fff}
 #incomingCall{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:110;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.skeleton{animation:blink 1s infinite}
+@keyframes blink{0%{opacity:.4}50%{opacity:1}100%{opacity:.4}}
 </style>
 </head>
 <body>
 <div id="homePage">
 <div class="topbar"><div class="myAv" id="myAvTop" onclick="location.href='home-2.html'">S</div><div class="tab active" id="tab-chats" onclick="showTab('chats')">💬</div><div class="tab" id="tab-calls" onclick="showTab('calls')">📞</div><div class="tab" id="tab-contacts" onclick="showTab('contacts')">👤</div></div>
-<div id="view-chats"><div class="storyRow" id="storyRow"></div><div id="list"></div></div>
+<div id="view-chats"><div class="storyRow" id="storyRow"></div><div id="list"><div style="padding:16px;color:#888" class="skeleton">Loading... ⏳</div></div></div>
 <div id="view-calls" style="display:none"><div class="menuItem"><i>📞</i> Call History <span>›</span></div><div id="callList"></div></div>
 <div id="view-contacts" style="display:none"><div class="menuItem"><i>👤+</i> New Contacts <span>›</span></div><div class="menuItem"><i>👥</i> New Group <span>›</span></div><div id="contactList"></div></div>
 <div class="bottom"><b onclick="togglePopup()">+</b><div class="popup" id="popup"><div>👥 New Group</div><div>👤+ Add Friends</div><div>🔳 Scan QR code</div><div>☰ More</div></div><span class="search">🔍</span></div>
 </div>
-
 <div id="chatPage"><div class="chat-head"><button onclick="closeChat()">←</button><div id="chatAvatar" class="avatar" style="width:40px;height:40px;font-size:16px">A</div><h3 id="chatName">Name</h3><span class="cIcon" onclick="startCall(false)">📞</span><span class="cIcon" onclick="startCall(true)">📹</span><span class="cIcon">⋮</span></div><div id="msgs"></div><div class="quick"><span onclick="sendQuick('❤️')">❤️</span><span onclick="sendQuick('😂')">😂</span><span onclick="sendQuick('😭')">😭</span><span onclick="sendQuick('🌹')">🌹</span><span onclick="sendQuick('💋')">💋</span><span onclick="sendQuick('💎')">💎</span></div><div class="inputBar"><span style="font-size:24px">😊</span><input id="msgInput" placeholder="Message" oninput="checkInput()"><button class="sendBtn" id="sendBtn" onclick="sendMsg()">🎤</button></div></div>
-
-<!-- CALL SCREEN -->
-<div id="callScreen">
-<video id="remoteVideo" autoplay playsinline></video>
-<video id="localVideo" autoplay muted playsinline></video>
-<div id="callInfo"><div id="callName" style="font-size:26px;font-weight:800">SMR</div><div id="callStatus" style="color:#ccc;margin-top:6px">Calling...</div></div>
-<div class="callBtns">
-<button style="background:#333" onclick="toggleMute()">🎤</button>
-<button style="background:#333" onclick="toggleVideo()">📹</button>
-<button style="background:#333" onclick="switchCam()">🔄</button>
-<button style="background:#ff3b30" onclick="endCall()">📞</button>
-</div>
-</div>
-
-<!-- INCOMING CALL -->
-<div id="incomingCall">
-<div id="incAvatar" class="avatar" style="width:90px;height:90px;font-size:40px">S</div>
-<div id="incName" style="font-size:24px;font-weight:800">SMR</div>
-<div id="incType" style="color:#ccc">Incoming Video Call...</div>
-<div style="display:flex;gap:30px;margin-top:20px">
-<button onclick="declineCall()" style="width:70px;height:70px;border-radius:50%;background:#ff3b30;border:0;font-size:30px">📞</button>
-<button onclick="acceptCall()" style="width:70px;height:70px;border-radius:50%;background:#34c759;border:0;font-size:30px">📞</button>
-</div>
-</div>
-
+<div id="callScreen"><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video><div id="callInfo"><div id="callName" style="font-size:26px;font-weight:800">SMR</div><div id="callStatus" style="color:#ccc;margin-top:6px">Calling...</div></div><div class="callBtns"><button style="background:#333" onclick="toggleMute()">🎤</button><button style="background:#333" onclick="toggleVideo()">📹</button><button style="background:#333" onclick="switchCam()">🔄</button><button style="background:#ff3b30" onclick="endCall()">📞</button></div></div>
+<div id="incomingCall"><div id="incAvatar" class="avatar" style="width:90px;height:90px;font-size:40px">S</div><div id="incName" style="font-size:24px;font-weight:800">SMR</div><div id="incType" style="color:#ccc">Incoming Video Call...</div><div style="display:flex;gap:30px;margin-top:20px"><button onclick="declineCall()" style="width:70px;height:70px;border-radius:50%;background:#ff3b30;border:0;font-size:30px">📞</button><button onclick="acceptCall()" style="width:70px;height:70px;border-radius:50%;background:#34c759;border:0;font-size:30px">📞</button></div></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get, remove, onChildAdded } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
@@ -95,84 +73,40 @@ window.showTab = function(tab){ ['chats','calls','contacts'].forEach(t=>{ docume
 window.togglePopup = function(){ let p=document.getElementById('popup'); p.style.display = p.style.display==='block'?'none':'block'; }
 window.checkInput = function(){ let v=document.getElementById('msgInput').value.trim(); document.getElementById('sendBtn').innerText = v ? "➤" : "🎤"; }
 window.sendQuick = function(t){ document.getElementById('msgInput').value=t; checkInput(); sendMsg(); }
-onValue(ref(db,'users'), snap=>{ let users=snap.val()||{}; let h="",c="",s="",call=""; Object.keys(users).forEach(id=>{ let u=users[id]; let isMe=id===myId; let avatar=`<div class="avatar">${u.name[0].toUpperCase()}</div>`; if(!isMe){ h+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>${u.about||'Hi there'}</p></div><div class="chatRight"><span>Yesterday</span><span class="callBtn" onclick="event.stopPropagation();quickCall('${id}','${u.name}',false)">📞</span></div></div>`; } c+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}${isMe?' (You)':''}</h3><p>${isMe?'Message yourself':(u.about||'')}</p></div><div class="chatRight"><span class="callBtn">📞</span></div></div>`; s+=`<div class="story"><div class="sAv">${u.name[0].toUpperCase()}</div><p>${u.name.split(' ')[0]}</p></div>`; if(!isMe) call+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>Missed Video Call</p></div><div class="chatRight"><span>Wed</span><span class="callBtn">📞</span></div></div>`; }); document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`; document.getElementById('contactList').innerHTML=c; document.getElementById('callList').innerHTML=call; document.getElementById('storyRow').innerHTML=`<div class="story"><div class="sAv">📷<span class="plus">+</span></div><p>Story</p></div>`+s; });
+
+// --- FAST LOAD START ---
+function renderUsers(users){
+  let h="",c="",s="",call="";
+  Object.keys(users).forEach(id=>{ let u=users[id]; let isMe=id===myId; let avatar=`<div class="avatar">${u.name[0].toUpperCase()}</div>`;
+  if(!isMe){ h+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>${u.about||'Hi there'}</p></div><div class="chatRight"><span>Yesterday</span><span class="callBtn" onclick="event.stopPropagation();quickCall('${id}','${u.name}',false)">📞</span></div></div>`; }
+  c+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}${isMe?' (You)':''}</h3><p>${isMe?'Message yourself':(u.about||'')}</p></div><div class="chatRight"><span class="callBtn">📞</span></div></div>`;
+  s+=`<div class="story"><div class="sAv">${u.name[0].toUpperCase()}</div><p>${u.name.split(' ')[0]}</p></div>`;
+  if(!isMe) call+=`<div class="chatItem" onclick="openChat('${id}','${u.name}')">${avatar}<div class="chatMid"><h3>${u.name}</h3><p>Missed Video Call</p></div><div class="chatRight"><span>Wed</span><span class="callBtn">📞</span></div></div>`; });
+  document.getElementById('list').innerHTML=h||`<div style="text-align:center;padding:30px;color:#888">এখনো কেউ নাই</div>`;
+  document.getElementById('contactList').innerHTML=c;
+  document.getElementById('callList').innerHTML=call;
+  document.getElementById('storyRow').innerHTML=`<div class="story"><div class="sAv">📷<span class="plus">+</span></div><p>Story</p></div>`+s;
+}
+// 1. আগে ফোনের Cache থেকে সাথে সাথে দেখাও
+let cached = localStorage.getItem("cachedUsers");
+if(cached){ try{ renderUsers(JSON.parse(cached)); }catch(e){} }
+// 2. তারপর Firebase থেকে আনো আর Cache এ সেভ করো
+onValue(ref(db,'users'), snap=>{ let users=snap.val()||{}; try{ localStorage.setItem("cachedUsers", JSON.stringify(users)); }catch(e){} renderUsers(users); });
+// --- FAST LOAD END ---
+
 window.openChat=function(id,name){ currentChatId=id; currentChatName=name; document.getElementById('chatName').innerText=name; document.getElementById('chatAvatar').innerText=name[0].toUpperCase(); document.getElementById('homePage').style.display='none'; document.getElementById('chatPage').style.display='flex'; let chatId=[myId,id].sort().join("_"); onValue(ref(db,'chats/'+chatId), snap=>{ let msgs=snap.val()?Object.values(snap.val()):[]; let html=""; msgs.forEach(m=>{ let time=new Date(m.time||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); html+=`<div class="msg ${m.sender===myId?'me':'other'}">${m.text}<small>${time} ✓✓</small></div>` }); document.getElementById('msgs').innerHTML=html||`<div style="text-align:center;color:#888;padding:20px">Hi ${name} 👋</div>`; document.getElementById('msgs').scrollTop=99999; }); }
 window.closeChat=function(){ document.getElementById('chatPage').style.display='none'; document.getElementById('homePage').style.display='block'; }
 window.sendMsg=function(){ let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return; let chatId=[myId,currentChatId].sort().join("_"); push(ref(db,'chats/'+chatId),{sender:myId,text:t,time:Date.now()}); inp.value=""; checkInput(); }
-
-// --- CALL LOGIC ---
-function createPC(callId){
-  pc = new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
-  localStream.getTracks().forEach(tr=>pc.addTrack(tr, localStream));
-  pc.ontrack = e=>{ document.getElementById('remoteVideo').srcObject = e.streams[0]; document.getElementById('callStatus').innerText = "Connected"; };
-  pc.onicecandidate = e=>{ if(e.candidate) push(ref(db,'calls/'+callId+'/candidates/'+myId), JSON.stringify(e.candidate)); };
-  return pc;
-}
+function createPC(callId){ pc = new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}); localStream.getTracks().forEach(tr=>pc.addTrack(tr, localStream)); pc.ontrack = e=>{ document.getElementById('remoteVideo').srcObject = e.streams[0]; document.getElementById('callStatus').innerText = "Connected"; }; pc.onicecandidate = e=>{ if(e.candidate) push(ref(db,'calls/'+callId+'/candidates/'+myId), JSON.stringify(e.candidate)); }; return pc; }
 window.quickCall = function(id,name,isVideo){ openChat(id,name); setTimeout(()=>startCall(isVideo),300); }
-window.startCall = async function(isVideo){
-  if(!currentChatId) return alert("আগে চ্যাট খুলো");
-  isVideoCall=isVideo; isCaller=true;
-  try{
-    localStream = await navigator.mediaDevices.getUserMedia({audio:true, video:isVideo});
-  }catch(e){ return alert("Camera / Mic Permission দাও! Chrome Settings থেকে Allow করো"); }
-  currentCallId = [myId,currentChatId].sort().join("_") + "_" + Date.now();
-  document.getElementById('callScreen').style.display='flex';
-  document.getElementById('localVideo').srcObject = localStream;
-  document.getElementById('localVideo').style.display = isVideo ? "block" : "none";
-  document.getElementById('callName').innerText = currentChatName;
-  document.getElementById('callStatus').innerText = isVideo ? "Video Calling..." : "Audio Calling...";
-  createPC(currentCallId);
-  let offer = await pc.createOffer(); await pc.setLocalDescription(offer);
-  await set(ref(db,'calls/'+currentCallId), {from:myId, fromName:myName, to:currentChatId, toName:currentChatName, offer:JSON.stringify(offer), type:isVideo?"video":"audio", status:"calling"});
-  // answer শোনা
-  onValue(ref(db,'calls/'+currentCallId+'/answer'), async snap=>{ if(snap.val() && pc.signalingState!=="stable"){ await pc.setRemoteDescription(JSON.parse(snap.val())); } });
-  // candidates শোনা
-  onChildAdded(ref(db,'calls/'+currentCallId+'/candidates/'+currentChatId), async snap=>{ if(pc) try{ await pc.addIceCandidate(JSON.parse(snap.val())); }catch(e){} });
-  // কেটে দিলে
-  onValue(ref(db,'calls/'+currentCallId+'/status'), snap=>{ if(snap.val()==="ended") endCall(true); });
-}
-window.acceptCall = async function(){
-  if(!incomingData) return;
-  isVideoCall = incomingData.type==="video"; isCaller=false; currentCallId=incomingData.callId; currentChatId=incomingData.from; currentChatName=incomingData.fromName;
-  document.getElementById('incomingCall').style.display='none';
-  try{ localStream = await navigator.mediaDevices.getUserMedia({audio:true, video:isVideoCall}); }catch(e){ return alert("Camera / Mic Permission দাও!"); }
-  document.getElementById('callScreen').style.display='flex';
-  document.getElementById('localVideo').srcObject = localStream;
-  document.getElementById('localVideo').style.display = isVideoCall ? "block" : "none";
-  document.getElementById('callName').innerText = incomingData.fromName;
-  document.getElementById('callStatus').innerText = "Connected";
-  createPC(currentCallId);
-  await pc.setRemoteDescription(JSON.parse(incomingData.offer));
-  let ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
-  await set(ref(db,'calls/'+currentCallId+'/answer'), JSON.stringify(ans));
-  onChildAdded(ref(db,'calls/'+currentCallId+'/candidates/'+incomingData.from), async snap=>{ if(pc) try{ await pc.addIceCandidate(JSON.parse(snap.val())); }catch(e){} });
-  onValue(ref(db,'calls/'+currentCallId+'/status'), snap=>{ if(snap.val()==="ended") endCall(true); });
-}
+window.startCall = async function(isVideo){ if(!currentChatId) return alert("আগে চ্যাট খুলো"); isVideoCall=isVideo; isCaller=true; try{ localStream = await navigator.mediaDevices.getUserMedia({audio:true, video:isVideo}); }catch(e){ return alert("Camera / Mic Permission দাও!"); } currentCallId = [myId,currentChatId].sort().join("_") + "_" + Date.now(); document.getElementById('callScreen').style.display='flex'; document.getElementById('localVideo').srcObject = localStream; document.getElementById('localVideo').style.display = isVideo ? "block" : "none"; document.getElementById('callName').innerText = currentChatName; document.getElementById('callStatus').innerText = isVideo ? "Video Calling..." : "Audio Calling..."; createPC(currentCallId); let offer = await pc.createOffer(); await pc.setLocalDescription(offer); await set(ref(db,'calls/'+currentCallId), {from:myId, fromName:myName, to:currentChatId, toName:currentChatName, offer:JSON.stringify(offer), type:isVideo?"video":"audio", status:"calling"}); onValue(ref(db,'calls/'+currentCallId+'/answer'), async snap=>{ if(snap.val() && pc && pc.signalingState!=="stable"){ await pc.setRemoteDescription(JSON.parse(snap.val())); } }); onChildAdded(ref(db,'calls/'+currentCallId+'/candidates/'+currentChatId), async snap=>{ if(pc) try{ await pc.addIceCandidate(JSON.parse(snap.val())); }catch(e){} }); onValue(ref(db,'calls/'+currentCallId+'/status'), snap=>{ if(snap.val()==="ended") endCall(true); }); }
+window.acceptCall = async function(){ if(!incomingData) return; isVideoCall = incomingData.type==="video"; isCaller=false; currentCallId=incomingData.callId; currentChatId=incomingData.from; currentChatName=incomingData.fromName; document.getElementById('incomingCall').style.display='none'; try{ localStream = await navigator.mediaDevices.getUserMedia({audio:true, video:isVideoCall}); }catch(e){ return alert("Camera / Mic Permission দাও!"); } document.getElementById('callScreen').style.display='flex'; document.getElementById('localVideo').srcObject = localStream; document.getElementById('localVideo').style.display = isVideoCall ? "block" : "none"; document.getElementById('callName').innerText = incomingData.fromName; document.getElementById('callStatus').innerText = "Connected"; createPC(currentCallId); await pc.setRemoteDescription(JSON.parse(incomingData.offer)); let ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await set(ref(db,'calls/'+currentCallId+'/answer'), JSON.stringify(ans)); onChildAdded(ref(db,'calls/'+currentCallId+'/candidates/'+incomingData.from), async snap=>{ if(pc) try{ await pc.addIceCandidate(JSON.parse(snap.val())); }catch(e){} }); onValue(ref(db,'calls/'+currentCallId+'/status'), snap=>{ if(snap.val()==="ended") endCall(true); }); }
 window.declineCall = async function(){ if(incomingData) await set(ref(db,'calls/'+incomingData.callId+'/status'), "ended"); document.getElementById('incomingCall').style.display='none'; incomingData=null; }
-window.endCall = async function(silent){
-  document.getElementById('callScreen').style.display='none';
-  document.getElementById('incomingCall').style.display='none';
-  if(localStream) localStream.getTracks().forEach(t=>t.stop());
-  if(pc) pc.close(); pc=null; localStream=null;
-  if(currentCallId && !silent){ try{ await set(ref(db,'calls/'+currentCallId+'/status'), "ended"); }catch(e){} }
-  currentCallId=""; incomingData=null;
-  if(document.getElementById('remoteVideo').srcObject) document.getElementById('remoteVideo').srcObject=null;
-}
+window.endCall = async function(silent){ document.getElementById('callScreen').style.display='none'; document.getElementById('incomingCall').style.display='none'; if(localStream) localStream.getTracks().forEach(t=>t.stop()); if(pc) pc.close(); pc=null; localStream=null; if(currentCallId && !silent){ try{ await set(ref(db,'calls/'+currentCallId+'/status'), "ended"); }catch(e){} } currentCallId=""; incomingData=null; if(document.getElementById('remoteVideo').srcObject) document.getElementById('remoteVideo').srcObject=null; }
 window.toggleMute = function(){ if(!localStream) return; let t=localStream.getAudioTracks()[0]; if(t) t.enabled=!t.enabled; }
 window.toggleVideo = function(){ if(!localStream) return; let t=localStream.getVideoTracks()[0]; if(t) t.enabled=!t.enabled; }
 window.switchCam = function(){ alert("Front / Back Camera বদলানোর জন্য ফোনের Camera Flip বাটন ব্যবহার করো"); }
-// কারো কল আসলে
-onChildAdded(ref(db,'calls'), async snap=>{
-  let d=snap.val(); if(!d || d.to!==myId || d.status!=="calling") return;
-  if(document.getElementById('callScreen').style.display==='flex') return;
-  incomingData={...d, callId:snap.key};
-  document.getElementById('incName').innerText=d.fromName;
-  document.getElementById('incAvatar').innerText=d.fromName[0].toUpperCase();
-  document.getElementById('incType').innerText = d.type==="video" ? "Incoming Video Call..." : "Incoming Audio Call...";
-  document.getElementById('incomingCall').style.display='flex';
-  // রিংটোন বাজানো
-  try{ let a=new Audio("https://actions.google.com/sounds/v1/phone/phone_ringing.ogg"); a.play(); }catch(e){}
-});
+onChildAdded(ref(db,'calls'), async snap=>{ let d=snap.val(); if(!d || d.to!==myId || d.status!=="calling") return; if(document.getElementById('callScreen').style.display==='flex') return; incomingData={...d, callId:snap.key}; document.getElementById('incName').innerText=d.fromName; document.getElementById('incAvatar').innerText=d.fromName[0].toUpperCase(); document.getElementById('incType').innerText = d.type==="video" ? "Incoming Video Call..." : "Incoming Audio Call..."; document.getElementById('incomingCall').style.display='flex'; try{ let a=new Audio("https://actions.google.com/sounds/v1/phone/phone_ringing.ogg"); a.play(); }catch(e){} });
 </script>
 </body>
 </html>
