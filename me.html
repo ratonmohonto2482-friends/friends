@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me - Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#121212;color:#fff}
+.top{background:#121212;padding:12px 16px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.top button{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.top h3{margin:0;flex:1;font-size:22px;font-weight:600}
+.top span{font-size:24px;cursor:pointer}
+.profile{display:flex;gap:14px;align-items:center;padding:18px 16px;background:#121212;cursor:pointer}
+.profile .pic{width:72px;height:72px;min-width:72px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;position:relative;overflow:hidden}
+.profile .pic img{width:100%;height:100%;object-fit:cover}
+.profile .pic b{position:absolute;bottom:2px;right:2px;background:#222;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.profile h3{margin:0;font-size:22px}
+.profile p{margin:6px 0 0;color:#888;font-size:14px;line-height:1.6}
+.card{background:#1c1c1c;margin:8px 0}
+.menuItem{display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid #2a2a2a;font-size:17px;cursor:pointer}
+.menuItem:last-child{border:0}
+.menuItem i{font-size:23px;width:30px;text-align:center}
+.menuItem .t1{flex:1}
+.menuItem .r{color:#888}
+.blue{color:#0099ff}.yellow{color:#ffcc00}.orange{color:#ff7a00}
+</style>
+</head>
+<body>
+
+<div class="top"><button onclick="location.href='home-2.html'">✕</button><h3>Me</h3><span onclick="alert('Theme')">☀️</span><span style="margin-left:14px" onclick="alert('Scan')">⊞</span></div>
+
+<div class="profile" onclick="location.href='profile.html'">
+<div class="pic" id="mainPic"><span id="picLetter">S</span><b>📷</b></div>
+<div style="flex:1;min-width:0"><h3 id="mainName">Loading...</h3><p>Friends ID: <span id="mainId">...</span><br>Phone: <span id="mainPhone">Add Number</span> <span style="color:#0099ff">✓</span></p></div><span style="color:#888;font-size:24px">›</span>
+</div>
+
+<div class="card"><div class="menuItem" onclick="location.href='switch-account.html'"><i class="blue">⇄</i><div class="t1">Switch Account</div><span class="r">›</span></div></div>
+
+<div class="card">
+<div class="menuItem" onclick="location.href='privacy.html'"><i class="blue">🛡️</i><div class="t1">Security & Privacy</div><span class="r">Privacy Mode ›</span></div>
+<div class="menuItem" onclick="location.href='settings.html'"><i class="blue">⚙️</i><div class="t1">Settings</div><span class="r">›</span></div>
+</div>
+
+<div class="card">
+<div class="menuItem" onclick="location.href='ibubble.html'"><i class="orange">🫧</i><div class="t1">iBubble</div><span class="r">›</span></div>
+<div class="menuItem" onclick="alert('Friends Voice - Coming Soon')"><i class="blue">🎙️</i><div class="t1">Friends Voice</div><span class="r">›</span></div>
+<div class="menuItem" onclick="alert('Premium - Coming Soon')"><i class="yellow">👑</i><div class="t1">Premium</div><span class="r">›</span></div>
+<div class="menuItem" onclick="alert('My Files - Coming Soon')"><i class="yellow">📁</i><div class="t1">My Files</div><span class="r">›</span></div>
+</div>
+
+<div class="card">
+<div class="menuItem" onclick="alert('Share Friends - Coming Soon')"><i class="blue">↗️</i><div class="t1">Share Friends</div><span class="r">Share Friends ›</span></div>
+<div class="menuItem" onclick="alert('Help & Feedback - Coming Soon')"><i class="blue">💬</i><div class="t1">Help & Feedback</div><span class="r">Get Friends for Free ›</span></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myId = localStorage.getItem("myId") || "";
+let myName = localStorage.getItem("myName") || "Sarthok";
+let myGmail = localStorage.getItem("myGmail") || "";
+document.getElementById('mainName').innerText = myName;
+document.getElementById('picLetter').innerText = myName[0]?.toUpperCase()||"S";
+document.getElementById('mainId').innerText = myGmail.split('@')[0] || "sarthokmohontoraton";
+document.getElementById('mainPhone').innerText = localStorage.getItem('myPhone') || "1737912094";
+if(myId){
+  onValue(ref(db,'users/'+myId), snap=>{
+    let u = snap.val(); if(!u) return;
+    if(u.name){ myName=u.name; localStorage.setItem("myName",myName); document.getElementById('mainName').innerText=myName; document.getElementById('picLetter').innerText=myName[0].toUpperCase(); }
+    if(u.pic){ document.getElementById('mainPic').innerHTML=`<img src="${u.pic}"><b>📷</b>`; }
+    if(u.phone){ document.getElementById('mainPhone').innerText=u.phone; }
+  });
+}
+</script>
+</body>
+</html>
