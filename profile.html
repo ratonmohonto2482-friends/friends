@@ -15,8 +15,9 @@
 .row i{font-size:26px;width:34px;text-align:center;color:#ccc}
 .row .t1{flex:1;font-size:17px}
 .row .r{color:#888;font-size:17px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px}
+.row .thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
 .row .thumb.big{width:56px;height:56px;border-radius:10px}
+.row .thumb img{width:100%;height:100%;object-fit:cover}
 .logout{margin:20px 16px;background:#ff3b30;color:#fff;text-align:center;padding:16px;border-radius:20px;font-size:20px;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -37,6 +38,7 @@
 <div class="row" onclick="location.href='privacy.html'"><i>🔒</i><div class="t1">Privacy Setting</div><span class="r">›</span></div>
 </div>
 <div class="logout" onclick="doLogout()">Log Out</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
@@ -50,14 +52,88 @@ let myName = localStorage.getItem("myName") || "SMR";
 let myGmail = localStorage.getItem("myGmail") || "";
 let fid = myGmail.split('@')[0] || "almohammedbinjannat";
 if(!myId){ location.href="index.html"; }
-onValue(ref(db,'users/'+myId), snap=>{ let u=snap.val(); if(u){ if(u.name) myName=u.name; localStorage.setItem("myName",myName); document.getElementById('userNameTxt').innerText=myName+" ›"; document.getElementById('avatarThumb').innerText=myName[0]?.toUpperCase()||"S"; if(u.pic){document.getElementById('avatarThumb').innerHTML=`<img src="${u.pic}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;} if(u.bg){document.getElementById('bgThumb').innerHTML=`<img src="${u.bg}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`;} }});
-document.getElementById('userNameTxt').innerText=myName+" ›";
-document.getElementById('friendsIdTxt').innerText=fid.slice(0,10)+"... ›";
-window.editName=async function(){ let n=prompt("Username দাও:",myName); if(!n) return; await update(ref(db,'users/'+myId),{name:n}); localStorage.setItem("myName",n); alert("Save হইছে ✅"); };
+
+// 1. Refresh দিলেও সাথে সাথে পুরানো ছবি দেখাও - localStorage থেকে
+let savedPic = localStorage.getItem('myPic');
+if(savedPic){ document.getElementById('avatarThumb').innerHTML = '<img src="'+savedPic+'">'; }
+let savedBg = localStorage.getItem('myBg');
+if(savedBg){ document.getElementById('bgThumb').innerHTML = '<img src="'+savedBg+'">'; }
+
+document.getElementById('userNameTxt').innerText = myName+" ›";
+document.getElementById('friendsIdTxt').innerText = fid.slice(0,10)+"... ›";
+if(!savedPic) document.getElementById('avatarThumb').innerText = myName[0]?.toUpperCase()||"S";
+
+// 2. ছবি ছোট করার Function - এইটাই আসল ঠিক
+function compressImage(file, maxSize, quality){
+  return new Promise((resolve)=>{
+    let reader = new FileReader();
+    reader.onload = (e)=>{
+      let img = new Image();
+      img.onload = ()=>{
+        let canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if(w > maxSize){ h = h * maxSize / w; w = maxSize; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// 3. Firebase থেকে লোড
+onValue(ref(db,'users/'+myId), snap=>{
+  let u = snap.val(); if(!u) return;
+  if(u.name){ myName=u.name; localStorage.setItem("myName",myName); document.getElementById('userNameTxt').innerText=myName+" ›"; }
+  if(u.pic){
+    localStorage.setItem('myPic', u.pic);
+    document.getElementById('avatarThumb').innerHTML='<img src="'+u.pic+'">';
+  } else if(!savedPic){
+    document.getElementById('avatarThumb').innerText = myName[0]?.toUpperCase()||"S";
+  }
+  if(u.bg){
+    localStorage.setItem('myBg', u.bg);
+    document.getElementById('bgThumb').innerHTML='<img src="'+u.bg+'">';
+  }
+});
+
+window.editName=async function(){
+  let n=prompt("Username দাও:",myName); if(!n) return;
+  await update(ref(db,'users/'+myId),{name:n});
+  localStorage.setItem("myName",n); alert("Save হইছে ✅");
+};
 window.editId=function(){ alert("Friends ID: "+fid); };
-window.doLogout=async function(){ if(!confirm("Log Out করবা ভাই?")) return; try{await signOut(auth);}catch(e){} localStorage.clear(); location.href="index.html"; };
-document.getElementById('filePic').onchange=function(e){ let r=new FileReader(); r.onload=async function(){ await update(ref(db,'users/'+myId),{pic:r.result}); localStorage.setItem('myPic',r.result); document.getElementById('avatarThumb').innerHTML=`<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`; }; r.readAsDataURL(e.target.files[0]); };
-document.getElementById('fileBg').onchange=function(e){ let r=new FileReader(); r.onload=async function(){ await update(ref(db,'users/'+myId),{bg:r.result}); document.getElementById('bgThumb').innerHTML=`<img src="${r.result}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`; }; r.readAsDataURL(e.target.files[0]); };
+window.doLogout=async function(){
+  if(!confirm("Log Out করবা ভাই?")) return;
+  try{await signOut(auth);}catch(e){}
+  localStorage.clear(); location.href="index.html";
+};
+
+// Avatar - ছোট কইরা সেভ
+document.getElementById('filePic').onchange=async function(e){
+  let file = e.target.files[0]; if(!file) return;
+  let small = await compressImage(file, 300, 0.7);
+  document.getElementById('avatarThumb').innerHTML='<img src="'+small+'">';
+  localStorage.setItem('myPic', small);
+  try{
+    await update(ref(db,'users/'+myId),{pic:small});
+    alert("Picture Saved ✅ - আর যাইবো না");
+  }catch(err){ alert("Save Fail: "+err.message); }
+};
+
+// Background - ছোট কইরা সেভ
+document.getElementById('fileBg').onchange=async function(e){
+  let file = e.target.files[0]; if(!file) return;
+  let small = await compressImage(file, 800, 0.7);
+  document.getElementById('bgThumb').innerHTML='<img src="'+small+'">';
+  localStorage.setItem('myBg', small);
+  try{
+    await update(ref(db,'users/'+myId),{bg:small});
+    alert("Background Saved ✅");
+  }catch(err){ alert("Save Fail: "+err.message); }
+};
 </script>
 </body>
 </html>
