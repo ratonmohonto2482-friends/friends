@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#000;color:#fff}
+.top{padding:16px;display:flex;align-items:center;gap:16px;position:sticky;top:0;background:#000;z-index:10}
+.top button{background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+.top h3{margin:0;font-size:26px;font-weight:600}
+.card{background:#1c1c1c;margin:14px 16px;border-radius:20px;padding:6px 16px}
+.row{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.row:last-child{border:0}
+.row i{font-size:26px;width:34px;text-align:center}
+.row .t1{flex:1;font-size:19px;min-width:0}
+.row .t1 b{font-size:20px;font-weight:500;display:block}
+.row .t1 small{color:#888;font-size:15px;display:block;margin-top:4px;line-height:1.4}
+.row .r{color:#666;font-size:20px;white-space:nowrap}
+.sec{padding:20px 16px 8px;font-size:20px;font-weight:600}
+.quick{display:flex;gap:12px;padding:0 16px}
+.q{flex:1;background:#1c1c1c;border-radius:20px;padding:22px 6px;text-align:center;cursor:pointer;border:2px solid transparent}
+.q.on{border-color:#0099ff;background:#1a2a3a}
+.q i{font-size:36px;display:block}
+.q span{font-size:18px;display:block;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{padding:4px 16px 20px;color:#888;font-size:16px;line-height:1.5}
+.note a{color:#0099ff}
+.switch{width:66px;height:36px;background:#333;border-radius:20px;position:relative;flex-shrink:0;cursor:pointer;transition:.2s}
+.switch:after{content:'';position:absolute;top:3px;left:3px;width:30px;height:30px;background:#888;border-radius:50%;transition:.2s}
+.switch.on{background:#0099ff}
+.switch.on:after{left:33px;background:#fff}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.lang div{background:#1c1c1c;border-radius:12px;padding:26px 8px;text-align:center;font-size:20px;cursor:pointer;border:2px solid transparent}
+.lang div.on{border-color:#0099ff}
+.btn{margin:16px;background:#0099ff;color:#fff;border:0;width:calc(100% - 32px);padding:18px;border-radius:16px;font-size:22px;cursor:pointer}
+.center{text-align:center;padding:30px 16px}
+.center .big{font-size:80px}
+.center p{color:#888;font-size:16px}
+.logoBig{text-align:center;padding:40px 0 10px}
+.logoBig img{width:160px;border-radius:20px}
+.ver{text-align:center;color:#888;font-size:18px}
+.link{text-align:center;padding:20px;color:#0099ff;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- 1. SETTINGS -->
+<div id="viewSettings">
+<div class="top"><button onclick="location.href='home-2.html'">←</button><h3>Settings</h3></div>
+<div class="card">
+<div class="row" onclick="showPage('viewNotif')"><i>🔔</i><div class="t1">Notifications</div><span class="r">›</span></div>
+<div class="row" onclick="showPage('viewFunc')"><i>⚙️</i><div class="t1">Functions</div><span class="r">›</span></div>
+<div class="row" onclick="showPage('viewChats')"><i>💬</i><div class="t1">Chats</div><span class="r">›</span></div>
+<div class="row" onclick="showPage('viewStorage')"><i>📊</i><div class="t1">Storage & Data</div><span class="r">›</span></div>
+<div class="row" onclick="showPage('viewLang')"><i>🌐</i><div class="t1">Language</div><span class="r">›</span></div>
+</div>
+<div class="card">
+<div class="row" onclick="showPage('viewAccount')"><i>🛡️</i><div class="t1">Account & Security</div><span class="r">›</span></div>
+<div class="row" onclick="showPage('viewDevices')"><i>📱</i><div class="t1">Manage Devices</div><span class="r">›</span></div>
+</div>
+<div class="card">
+<div class="row" onclick="showPage('viewAbout')"><i>ℹ️</i><div class="t1">About</div><span class="r">›</span></div>
+</div>
+</div>
+
+<!-- 2. NOTIFICATIONS -->
+<div id="viewNotif" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Notifications</h3></div>
+<div class="sec">Quick Setting: What Notifications to Receive</div>
+<div class="quick">
+<div class="q on" id="qAll" onclick="setQuick('all')"><i>🔔</i><span>All</span></div>
+<div class="q" id="qCom" onclick="setQuick('com')"><i>💬</i><span>Communicat...</span></div>
+<div class="q" id="qNone" onclick="setQuick('none')"><i>🔕</i><span>None</span></div>
+</div>
+<div class="sec">Communication</div>
+<div class="card">
+<div class="row" onclick="alert('Calls')"><i>📞</i><div class="t1"><b>Calls</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert(`Friend's Messages`)"><i>💬</i><div class="t1"><b>Friend's Messages</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Group Messages')"><i>👥</i><div class="t1"><b>Group Messages</b><small>Includes private and public groups</small></div><span class="r">Off ›</span></div>
+</div>
+<div class="sec">Function</div>
+<div class="card">
+<div class="row" onclick="alert(`Friends Activity`)"><i>👥</i><div class="t1"><b>Friends' Activity</b></div><span class="r">Off ›</span></div>
+<div class="row" onclick="alert('VoiceClub')"><i>🎙️</i><div class="t1"><b>VoiceClub</b></div><span class="r">Off ›</span></div>
+<div class="row" onclick="alert('Story')"><i>📷</i><div class="t1"><b>Story</b></div><span class="r">Off ›</span></div>
+<div class="row" onclick="alert('Service Channel')"><i>🔖</i><div class="t1"><b>Service Channel</b></div><span class="r">Off ›</span></div>
+<div class="row"><i>📊</i><div class="t1"><b>Trending</b></div><div class="switch" id="swTrending" onclick="toggleSw(this,'trending')"></div></div>
+</div>
+<div class="sec">In-app</div>
+<div class="card"><div class="row"><i>🔔</i><div class="t1"><b>In-app Notifications</b></div><div class="switch" id="swInapp" onclick="toggleSw(this,'inapp')"></div></div></div>
+<div class="note">In-app notifications only apply to communication alerts. Default settings for function notifications are silent and vibration-free.</div>
+<div class="sec">Other</div>
+<div class="card" style="margin-bottom:30px"><div class="row"><i>👤</i><div class="t1"><b>Other Accounts</b><small>Once turned off, you won't receive notifications from other accounts on this device</small></div><div class="switch on" id="swOther" onclick="toggleSw(this,'other')"></div></div></div>
+</div>
+
+<!-- 3. FUNCTIONS -->
+<div id="viewFunc" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Functions</h3></div>
+<div class="sec">Tabs</div>
+<div class="card">
+<div class="row"><i></i><div class="t1"><b>Show Calls</b><small>When enabled, a Calls tab will appear on your homepage</small></div><div class="switch" id="swCalls" onclick="toggleSw(this,'showCalls')"></div></div>
+<div class="row"><i></i><div class="t1"><b>Show VoiceClub</b></div><div class="switch on" id="swVoice" onclick="toggleSw(this,'showVoice')"></div></div>
+</div>
+<div class="sec">Planet</div>
+<div class="card"><div class="row"><i></i><div class="t1"><b>Planet</b></div><div class="switch on" id="swPlanet" onclick="toggleSw(this,'planet')"></div></div></div>
+<div class="sec">Chats</div>
+<div class="card"><div class="row"><i></i><div class="t1"><b>Press Enter to Send</b></div><div class="switch" id="swEnter" onclick="toggleSw(this,'enterSend')"></div></div></div>
+<div class="note">Enter key will send your message</div>
+<div class="sec">Contacts</div>
+<div class="card"><div class="row"><i></i><div class="t1"><b>People you may know</b></div><div class="switch on" id="swPeople" onclick="toggleSw(this,'people')"></div></div></div>
+<div class="note">When opened, you will be recommended to others and others will be recommended to you.</div>
+<div class="sec">Calls</div>
+<div class="card" style="margin-bottom:30px"><div class="row" onclick="alert('Caller tune')"><i>🎵</i><div class="t1"><b>Caller tune</b></div><span class="r">Default ›</span></div></div>
+<div class="note">Contacts will hear this while calling you</div>
+</div>
+
+<!-- 4. CHATS -->
+<div id="viewChats" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Chats</h3></div>
+<div class="sec">Display</div>
+<div class="card"><div class="row" onclick="alert('Dark Mode')"><i>🌙</i><div class="t1"><b>Dark Mode</b></div><span class="r">System ›</span></div></div>
+<div class="sec">Chat Settings</div>
+<div class="card">
+<div class="row" onclick="alert('Auto-Save after Receive')"><i></i><div class="t1"><b>Auto-Save after Receive</b></div><span class="r">›</span></div>
+<div class="row"><i></i><div class="t1"><b>Auto-Save after Send</b><small>Photo,Video</small></div><div class="switch" id="swAutoSend" onclick="toggleSw(this,'autoSend')"></div></div>
+</div>
+<div class="sec">Chat Management</div>
+<div class="card" style="margin-bottom:30px">
+<div class="row" onclick="alert('Transfer Data from Old Device')"><i>↔️</i><div class="t1"><b>Transfer Data from Old Device</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Chat Backup')"><i>☁️</i><div class="t1"><b>Chat Backup</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Request Account Info')"><i>📄</i><div class="t1"><b>Request Account Info</b></div><span class="r">›</span></div>
+<div class="row" onclick="if(confirm('Clear All Chat History?')) alert('Cleared ✅')"><i>🧹</i><div class="t1"><b>Clear All Chat History</b></div><span class="r">›</span></div>
+<div class="row" onclick="if(confirm('Delete All Chats?')) alert('Deleted ✅')"><i>🗑️</i><div class="t1"><b>Delete All Chats</b></div><span class="r">›</span></div>
+</div>
+</div>
+
+<!-- 5. STORAGE & DATA -->
+<div id="viewStorage" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Storage & Data</h3></div>
+<div class="sec">Storage</div>
+<div class="card"><div class="row" onclick="alert('Manage Storage')"><i>📊</i><div class="t1"><b>Manage Storage</b></div><span class="r">›</span></div></div>
+<div class="sec">Data</div>
+<div class="card">
+<div class="row" onclick="alert('Low Data Mode')"><i>📉</i><div class="t1"><b>Low Data Mode</b></div><span class="r">Off ›</span></div>
+<div class="row" onclick="alert('Media Upload Quality')"><i>HD</i><div class="t1"><b>Media Upload Quality</b></div><span class="r">Standard ›</span></div>
+</div>
+<div class="sec">Proxy</div>
+<div class="card"><div class="row" onclick="alert('Proxy Settings')"><i>🛡️</i><div class="t1"><b>Proxy Settings</b></div><span class="r">Off ›</span></div></div>
+</div>
+
+<!-- 6. LANGUAGES -->
+<div id="viewLang" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Languages</h3></div>
+<div class="lang" style="margin-top:16px">
+<div class="on" onclick="setLang(this)">Following system ✓</div>
+<div onclick="setLang(this)">हिन्दी</div>
+<div onclick="setLang(this)">தமிழ்</div>
+<div onclick="setLang(this)">বাংলা</div>
+<div onclick="setLang(this)">മലയാളം</div>
+<div onclick="setLang(this)">ગુજરાતી</div>
+<div onclick="setLang(this)">తెలుగు</div>
+<div onclick="setLang(this)">ಕನ್ನಡ</div>
+<div onclick="setLang(this)">मराठी</div>
+<div onclick="setLang(this)">ਪੰਜਾਬੀ</div>
+<div onclick="setLang(this)">العربية</div>
+<div onclick="setLang(this)">नेपाली</div>
+<div onclick="setLang(this)">සිංහල</div>
+<div onclick="setLang(this)">اردو</div>
+<div onclick="setLang(this)">English</div>
+<div onclick="setLang(this)">中文</div>
+</div>
+<button class="btn" onclick="showPage('viewSettings')">✓</button>
+</div>
+
+<!-- 7. ACCOUNT & SECURITY -->
+<div id="viewAccount" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Account & Security</h3></div>
+<div class="card">
+<div class="row" onclick="alert('Passcode Lock')"><i>🔒</i><div class="t1"><b>Passcode Lock</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Login Protection')"><i>📱</i><div class="t1"><b>Login Protection</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Passkey')"><i>👤</i><div class="t1"><b>Passkey</b><small>A simple, secure, and passwordless login method</small></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Login Email')"><i>@</i><div class="t1"><b>Login Email</b></div><span class="r">›</span></div>
+</div>
+<div class="card"><div class="row" onclick="alert('Change Phone Number')"><i>📝</i><div class="t1"><b>Change Phone Number</b></div><span class="r">›</span></div></div>
+<div class="card"><div class="row" onclick="alert('Family Guard')"><i>🛡️</i><div class="t1"><b>Family Guard</b></div><span class="r">›</span></div></div>
+<div class="card"><div class="row" onclick="if(confirm('Log Out?')) location.href='index.html'"><i>↩️</i><div class="t1"><b>Log Out</b></div><span class="r">›</span></div></div>
+<div class="card"><div class="row" onclick="if(confirm('Delete Friends Account?')) alert('Request Sent')"><i style="color:#ff4444">🗑️</i><div class="t1"><b>Delete Friends Account</b></div><span class="r">›</span></div></div>
+<div class="note">If your account has been inactive for 12 months, it will be automatically deleted. <a onclick="alert('Set inactivity time')">Set inactivity time</a></div>
+</div>
+
+<!-- 8. MANAGE DEVICES -->
+<div id="viewDevices" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Manage Devices</h3></div>
+<div class="center"><div class="big">📱</div><p>Scan QR code to log in on desktop</p></div>
+<button class="btn" onclick="alert('Link Desktop Device')">+ Link Desktop Device</button>
+<div class="card"><div class="row"><i></i><div class="t1"><b>Multi-Device</b></div><div class="switch" id="swMulti" onclick="toggleSw(this,'multi')"></div></div></div>
+<div class="sec">Online 1</div>
+<div class="card"><div class="row"><i>📱</i><div class="t1"><b style="color:#0099ff">【entity-TECNO¦canonical_name=TECNO】 SPARK 30C ✓</b><small>Friends Android 2026.10.1052 · Current<br>Bangladesh, Online</small></div></div></div>
+</div>
+
+<!-- 9. ABOUT -->
+<div id="viewAbout" style="display:none">
+<div class="top"><button onclick="showPage('viewSettings')">←</button><h3>About</h3></div>
+<div class="logoBig"><img src="friends-logo.png"></div>
+<div class="ver">Friends beta 2026.10.1052 (9337)</div>
+<div class="card" style="margin-top:40px">
+<div class="row" onclick="alert('Latest Version ✅')"><i></i><div class="t1"><b>Version Update</b></div><span class="r">Latest</span></div>
+<div class="row" onclick="alert('About Friends')"><i></i><div class="t1"><b>About Friends</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Privacy Policy')"><i></i><div class="t1"><b>Privacy Policy</b></div><span class="r">›</span></div>
+<div class="row" onclick="alert('Terms of Service')"><i></i><div class="t1"><b>Terms of Service</b></div><span class="r">›</span></div>
+</div>
+<div class="link" onclick="alert('How to Get Friends for Free on iPhone')">How to Get Friends for Free on iPhone</div>
+</div>
+
+<script>
+function showPage(id){
+['viewSettings','viewNotif','viewFunc','viewChats','viewStorage','viewLang','viewAccount','viewDevices','viewAbout'].forEach(v=>document.getElementById(v).style.display='none');
+document.getElementById(id).style.display='block'; window.scrollTo(0,0);
+}
+function setQuick(v){
+document.getElementById('qAll').classList.remove('on');
+document.getElementById('qCom').classList.remove('on');
+document.getElementById('qNone').classList.remove('on');
+if(v=='all') document.getElementById('qAll').classList.add('on');
+if(v=='com') document.getElementById('qCom').classList.add('on');
+if(v=='none') document.getElementById('qNone').classList.add('on');
+localStorage.setItem('notifQuick',v);
+}
+function setLang(el){ document.querySelectorAll('.lang div').forEach(d=>d.classList.remove('on')); el.classList.add('on'); localStorage.setItem('lang',el.innerText); }
+function toggleSw(el,key){ el.classList.toggle('on'); localStorage.setItem('set_'+key, el.classList.contains('on')?'1':'0'); }
+let q = localStorage.getItem('notifQuick')||'all'; setQuick(q);
+if(localStorage.getItem('set_trending')=='1') document.getElementById('swTrending').classList.add('on');
+if(localStorage.getItem('set_inapp')=='1') document.getElementById('swInapp').classList.add('on');
+if(localStorage.getItem('set_other')=='0') document.getElementById('swOther').classList.remove('on');
+if(localStorage.getItem('set_showCalls')=='1') document.getElementById('swCalls').classList.add('on');
+if(localStorage.getItem('set_showVoice')=='0') document.getElementById('swVoice').classList.remove('on');
+if(localStorage.getItem('set_planet')=='0') document.getElementById('swPlanet').classList.remove('on');
+if(localStorage.getItem('set_enterSend')=='1') document.getElementById('swEnter').classList.add('on');
+if(localStorage.getItem('set_people')=='0') document.getElementById('swPeople').classList.remove('on');
+if(localStorage.getItem('set_autoSend')=='1') document.getElementById('swAutoSend').classList.add('on');
+if(localStorage.getItem('set_multi')=='1') document.getElementById('swMulti').classList.add('on');
+</script>
+</body>
+</html>
