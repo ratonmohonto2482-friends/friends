@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch Account - Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#1c1c1c;color:#fff}
+.close{padding:16px 16px 0;font-size:34px;cursor:pointer}
+.logo{text-align:center;padding:20px 0 40px}
+.logo img{width:190px;max-width:60%;border-radius:20px}
+.acc{display:flex;align-items:center;gap:14px;padding:18px 16px}
+.acc .av{width:62px;height:62px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;overflow:hidden}
+.acc .av img{width:100%;height:100%;object-fit:cover}
+.acc .info{flex:1;min-width:0}
+.acc .info h3{margin:0;font-size:20px;font-weight:600}
+.acc .info p{margin:6px 0 0;color:#888;font-size:16px}
+.acc .tick{color:#0099ff;font-size:30px;font-weight:700}
+.acc .dots{color:#888;font-size:28px;margin-left:16px}
+.line{height:1px;background:#2a2a2a;margin-left:92px}
+.add{display:flex;align-items:center;gap:14px;padding:18px 16px;cursor:pointer}
+.add .plus{width:62px;height:62px;border-radius:50%;border:1px dashed #888;display:flex;align-items:center;justify-content:center;font-size:34px;color:#ccc}
+.add h3{margin:0;font-size:17px;font-weight:500}
+</style>
+</head>
+<body>
+<div class="close" onclick="location.href='home-2.html'">✕</div>
+<div class="logo"><img src="friends-logo.png"></div>
+<div class="acc">
+<div class="av" id="accAv">S</div>
+<div class="info"><h3 id="accName">সার্থক</h3><p id="accPhone">Phone:1737912094</p></div>
+<span class="tick">✓</span><span class="dots">...</span>
+</div>
+<div class="line"></div>
+<div class="add" onclick="location.href='index.html'">
+<div class="plus">+</div><h3>Add Account</h3>
+</div>
+<div class="line"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myId = localStorage.getItem("myId") || "";
+let myName = localStorage.getItem("myName") || "সার্থক";
+let myPhone = localStorage.getItem("myPhone") || "1737912094";
+document.getElementById('accName').innerText = myName;
+document.getElementById('accPhone').innerText = "Phone:"+myPhone;
+document.getElementById('accAv').innerText = myName[0]?.toUpperCase()||"S";
+if(myId){ onValue(ref(db,'users/'+myId), snap=>{ let u=snap.val(); if(!u) return; if(u.name){ document.getElementById('accName').innerText=u.name; } if(u.pic){ document.getElementById('accAv').innerHTML=`<img src="${u.pic}">`; } if(u.phone){ document.getElementById('accPhone').innerText="Phone:"+u.phone; } }); }
+</script>
+</body>
+</html>
