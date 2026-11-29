@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings - Friends</title>
+<title>Settings - 【entity-Friends¦canonical_name=Friends】</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#000;color:#fff}
 .top{padding:16px;display:flex;align-items:center;gap:16px;position:sticky;top:0;background:#000;z-index:10}
 .top button{background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
 .top h3{margin:0;font-size:26px;font-weight:600}
-.card{background:#1c1c1c;margin:14px 16px;border-radius:20px;padding:6px 16px}
+.card{background:#1a1a1a;margin:14px 16px;border-radius:20px;padding:6px 16px}
 .row{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #2a2a2a;cursor:pointer}
 .row:last-child{border:0}
 .row i{font-size:26px;width:34px;text-align:center}
 .row .t1{flex:1;font-size:19px;min-width:0}
 .row .t1 b{font-size:20px;font-weight:500;display:block}
 .row .t1 small{color:#888;font-size:15px;display:block;margin-top:4px;line-height:1.4}
-.row .r{color:#666;font-size:20px;white-space:nowrap}
+.row .r{color:#888;font-size:20px;white-space:nowrap}
 .sec{padding:20px 16px 8px;font-size:20px;font-weight:600}
 .quick{display:flex;gap:12px;padding:0 16px}
 .q{flex:1;background:#1c1c1c;border-radius:20px;padding:22px 6px;text-align:center;cursor:pointer;border:2px solid transparent}
@@ -80,7 +80,7 @@
 </div>
 <div class="sec">Function</div>
 <div class="card">
-<div class="row" onclick="alert(`Friends Activity`)"><i>👥</i><div class="t1"><b>Friends' Activity</b></div><span class="r">Off ›</span></div>
+<div class="row" onclick="alert(`Friends Activity`)"><i>👥</i><div class="t1"><b>【entity-Friends¦canonical_name=Friends】' Activity</b></div><span class="r">Off ›</span></div>
 <div class="row" onclick="alert('VoiceClub')"><i>🎙️</i><div class="t1"><b>VoiceClub</b></div><span class="r">Off ›</span></div>
 <div class="row" onclick="alert('Story')"><i>📷</i><div class="t1"><b>Story</b></div><span class="r">Off ›</span></div>
 <div class="row" onclick="alert('Service Channel')"><i>🔖</i><div class="t1"><b>Service Channel</b></div><span class="r">Off ›</span></div>
@@ -134,7 +134,7 @@
 </div>
 </div>
 
-<!-- 5. STORAGE & DATA -->
+<!-- 5. STORAGE -->
 <div id="viewStorage" style="display:none">
 <div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Storage & Data</h3></div>
 <div class="sec">Storage</div>
@@ -176,6 +176,7 @@
 <div id="viewAccount" style="display:none">
 <div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Account & Security</h3></div>
 <div class="card">
+<div class="row" onclick="location.href='privacy.html?from=settings'"><i>🔒</i><div class="t1"><b>Profile Privacy</b><small>Block Screenshot, Lock Profile, Who Can See</small></div><span class="r">›</span></div>
 <div class="row" onclick="alert('Passcode Lock')"><i>🔒</i><div class="t1"><b>Passcode Lock</b></div><span class="r">›</span></div>
 <div class="row" onclick="alert('Login Protection')"><i>📱</i><div class="t1"><b>Login Protection</b></div><span class="r">›</span></div>
 <div class="row" onclick="alert('Passkey')"><i>👤</i><div class="t1"><b>Passkey</b><small>A simple, secure, and passwordless login method</small></div><span class="r">›</span></div>
@@ -183,19 +184,19 @@
 </div>
 <div class="card"><div class="row" onclick="alert('Change Phone Number')"><i>📝</i><div class="t1"><b>Change Phone Number</b></div><span class="r">›</span></div></div>
 <div class="card"><div class="row" onclick="alert('Family Guard')"><i>🛡️</i><div class="t1"><b>Family Guard</b></div><span class="r">›</span></div></div>
-<div class="card"><div class="row" onclick="if(confirm('Log Out?')) location.href='index.html'"><i>↩️</i><div class="t1"><b>Log Out</b></div><span class="r">›</span></div></div>
+<div class="card"><div class="row" onclick="if(confirm('Log Out?')){localStorage.removeItem('myId');location.href='index.html'}"><i>↩️</i><div class="t1"><b>Log Out</b></div><span class="r">›</span></div></div>
 <div class="card"><div class="row" onclick="if(confirm('Delete Friends Account?')) alert('Request Sent')"><i style="color:#ff4444">🗑️</i><div class="t1"><b>Delete Friends Account</b></div><span class="r">›</span></div></div>
 <div class="note">If your account has been inactive for 12 months, it will be automatically deleted. <a onclick="alert('Set inactivity time')">Set inactivity time</a></div>
 </div>
 
-<!-- 8. MANAGE DEVICES -->
+<!-- 8. DEVICES -->
 <div id="viewDevices" style="display:none">
 <div class="top"><button onclick="showPage('viewSettings')">←</button><h3>Manage Devices</h3></div>
 <div class="center"><div class="big">📱</div><p>Scan QR code to log in on desktop</p></div>
 <button class="btn" onclick="alert('Link Desktop Device')">+ Link Desktop Device</button>
 <div class="card"><div class="row"><i></i><div class="t1"><b>Multi-Device</b></div><div class="switch" id="swMulti" onclick="toggleSw(this,'multi')"></div></div></div>
 <div class="sec">Online 1</div>
-<div class="card"><div class="row"><i>📱</i><div class="t1"><b style="color:#0099ff">【entity-TECNO¦canonical_name=TECNO】 SPARK 30C ✓</b><small>Friends Android 2026.10.1052 · Current<br>Bangladesh, Online</small></div></div></div>
+<div class="card"><div class="row"><i>📱</i><div class="t1"><b style="color:#0099ff">TECNO SPARK 30C ✓</b><small>Friends Android 2026.10.1052 · Current<br>Bangladesh, Online</small></div></div></div>
 </div>
 
 <!-- 9. ABOUT -->
@@ -212,33 +213,39 @@
 <div class="link" onclick="alert('How to Get Friends for Free on iPhone')">How to Get Friends for Free on iPhone</div>
 </div>
 
-<script>
-function showPage(id){
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDHtWc655ZfP4sZ9AXPVkSw3bUQOyw_06o", authDomain: "friends-fba25.firebaseapp.com", databaseURL: "https://friends-fba25-default-rtdb.firebaseio.com", projectId: "friends-fba25", storageBucket: "friends-fba25.firebasestorage.app", messagingSenderId: "242996060062", appId: "1:242996060062:web:28c9eb95c21dd1acc7408f" };
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myId = localStorage.getItem("myId") || "";
+let S = { notifQuick:"all", trending:0, inapp:0, other:1, showCalls:0, showVoice:1, planet:1, enterSend:0, people:1, autoSend:0, multi:0, lang:"Following system ✓" };
+if(myId){ onValue(ref(db,'users/'+myId+'/settings'), snap=>{ if(snap.val()){ S={...S,...snap.val()}; applyAll(); } }); }
+function save(k,v){ S[k]=v; localStorage.setItem('set_'+k, v); if(myId) update(ref(db,'users/'+myId+'/settings'), {[k]:v}); }
+function applyAll(){
+setQuickUI(S.notifQuick);
+applySw('swTrending',S.trending); applySw('swInapp',S.inapp); applySw('swOther',S.other);
+applySw('swCalls',S.showCalls); applySw('swVoice',S.showVoice); applySw('swPlanet',S.planet);
+applySw('swEnter',S.enterSend); applySw('swPeople',S.people); applySw('swAutoSend',S.autoSend); applySw('swMulti',S.multi);
+}
+function applySw(id,v){ document.getElementById(id).classList.toggle('on', v==1||v=='1'); }
+window.showPage = function(id){
 ['viewSettings','viewNotif','viewFunc','viewChats','viewStorage','viewLang','viewAccount','viewDevices','viewAbout'].forEach(v=>document.getElementById(v).style.display='none');
 document.getElementById(id).style.display='block'; window.scrollTo(0,0);
 }
-function setQuick(v){
+function setQuickUI(v){
 document.getElementById('qAll').classList.remove('on');
 document.getElementById('qCom').classList.remove('on');
 document.getElementById('qNone').classList.remove('on');
 if(v=='all') document.getElementById('qAll').classList.add('on');
 if(v=='com') document.getElementById('qCom').classList.add('on');
 if(v=='none') document.getElementById('qNone').classList.add('on');
-localStorage.setItem('notifQuick',v);
 }
-function setLang(el){ document.querySelectorAll('.lang div').forEach(d=>d.classList.remove('on')); el.classList.add('on'); localStorage.setItem('lang',el.innerText); }
-function toggleSw(el,key){ el.classList.toggle('on'); localStorage.setItem('set_'+key, el.classList.contains('on')?'1':'0'); }
-let q = localStorage.getItem('notifQuick')||'all'; setQuick(q);
-if(localStorage.getItem('set_trending')=='1') document.getElementById('swTrending').classList.add('on');
-if(localStorage.getItem('set_inapp')=='1') document.getElementById('swInapp').classList.add('on');
-if(localStorage.getItem('set_other')=='0') document.getElementById('swOther').classList.remove('on');
-if(localStorage.getItem('set_showCalls')=='1') document.getElementById('swCalls').classList.add('on');
-if(localStorage.getItem('set_showVoice')=='0') document.getElementById('swVoice').classList.remove('on');
-if(localStorage.getItem('set_planet')=='0') document.getElementById('swPlanet').classList.remove('on');
-if(localStorage.getItem('set_enterSend')=='1') document.getElementById('swEnter').classList.add('on');
-if(localStorage.getItem('set_people')=='0') document.getElementById('swPeople').classList.remove('on');
-if(localStorage.getItem('set_autoSend')=='1') document.getElementById('swAutoSend').classList.add('on');
-if(localStorage.getItem('set_multi')=='1') document.getElementById('swMulti').classList.add('on');
+window.setQuick = function(v){ setQuickUI(v); save('notifQuick',v); }
+window.setLang = function(el){ document.querySelectorAll('.lang div').forEach(d=>d.classList.remove('on')); el.classList.add('on'); save('lang',el.innerText); }
+window.toggleSw = function(el,key){ el.classList.toggle('on'); save(key, el.classList.contains('on')?1:0); }
+applyAll();
 </script>
 </body>
 </html>
